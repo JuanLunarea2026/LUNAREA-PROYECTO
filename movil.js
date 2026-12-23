@@ -52,7 +52,7 @@
 
   if (window.innerWidth > 900) return;
 
-  // 2. MOSTRAR TODO YA ORDENADO CUANDO TERMINE LA INTRO DE LUNAREA (5.2s)
+  // 2. MOSTRAR CONTENIDO CUANDO ACABE LA INTRO DE LUNAREA (5.2s)
   setTimeout(() => {
     document.body.classList.add('intro-terminada');
   }, 5200);
@@ -74,7 +74,7 @@
     document.addEventListener(evt, activarAudioMovil, { once: true, passive: true });
   });
 
-  // 4. MODO CINE Y PANTALLA COMPLETA CON BOTÓN "✕ Salir" SOLO DENTRO DE ESOS MODOS
+  // 4. MODO CINE Y PANTALLA COMPLETA CON SALIDA AL TOCAR ARRIBA
   function configurarModosVideo() {
     if (document.getElementById('mobileExitFullscreenBtn')) return;
 
@@ -144,7 +144,7 @@
     }, true);
   }
 
-  // 5. ORDENAR PIE DE PÁGINA (SOLO EL BOTÓN DE CONTACTO Y LOS TEXTOS LEGALES)
+  // 5. MOVER SOLO EL BOTÓN <button> DE CONTACTO Y LOS TEXTOS CORTOS LEGALES
   function ordenarPieMovil() {
     blindarBucleAudio();
     configurarModosVideo();
@@ -162,7 +162,6 @@
       }
     });
 
-    // SOLO el botón exacto de CONTACTO (nunca un div ni modal)
     document.querySelectorAll('button').forEach(el => {
       const txt = (el.innerText || '').trim().toUpperCase();
       if (txt === 'CONTACTO' && el.parentElement !== footerBox) {
@@ -177,7 +176,6 @@
       }
     });
 
-    // SOLO los textos cortos del pie legal (menos de 250 caracteres)
     document.querySelectorAll('p, footer, span, div').forEach(el => {
       const txt = (el.innerText || '').trim();
       const up = txt.toUpperCase();
