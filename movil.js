@@ -56,9 +56,12 @@
     const txt = (btn.innerText || "").toUpperCase();
     if (txt.includes("PANTALLA COMPLETA")) {
       e.preventDefault(); e.stopPropagation();
-      document.body.classList.remove("cinema-active");
-      document.body.classList.add("fullscreen-movil");
-      mostrarBotonSalir();
+      document.body.classList.remove("cinema-active", "fullscreen-movil");
+      const vf = document.querySelector(".video-frame");
+      if (vf) {
+        const req = vf.requestFullscreen || vf.webkitRequestFullscreen;
+        if (req) req.call(vf).then(() => { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); }).catch(() => {});
+      }
     } else if (txt.includes("MODO CINE") || btn.id === "btnCinema") {
       e.preventDefault(); e.stopPropagation();
       document.body.classList.remove("fullscreen-movil");
