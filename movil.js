@@ -34,7 +34,7 @@
 
   let hideTimer = null;
   function mostrarBotonSalir() {
-    if (!document.body.classList.contains("cinema-active") && !document.body.classList.contains("fullscreen-movil")) { exitBtn.classList.remove("visible"); return; }
+    if (!document.body.classList.contains("cinema-active") && !document.fullscreenElement && !document.webkitFullscreenElement) { exitBtn.classList.remove("visible"); return; }
     exitBtn.classList.add("visible");
     clearTimeout(hideTimer);
     hideTimer = setTimeout(() => { exitBtn.classList.remove("visible"); }, 3500);
@@ -44,8 +44,14 @@
     e.preventDefault(); e.stopPropagation();
     exitBtn.classList.remove("visible");
     document.body.classList.remove("cinema-active", "fullscreen-movil");
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
+    if (screen.orientation && screen.orientation.unlock) try { screen.orientation.unlock(); } catch(err) {}
+    document.body.appendChild(exitBtn);
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", code: "Escape", keyCode: 27, bubbles: true }));
   });
+  ["touchstart", "click"].forEach(ev => document.addEventListener(ev, mostrarBotonSalir, { passive: true }));
+  window.addEventListener("blur", mostrarBotonSalir);
 
   topSensor.addEventListener("touchstart", mostrarBotonSalir, { passive: true });
   topSensor.addEventListener("click", mostrarBotonSalir);
@@ -59,8 +65,9 @@
       document.body.classList.remove("cinema-active", "fullscreen-movil");
       const vf = document.querySelector(".video-frame");
       if (vf) {
+        vf.appendChild(exitBtn);
         const req = vf.requestFullscreen || vf.webkitRequestFullscreen;
-        if (req) req.call(vf).then(() => { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); }).catch(() => {});
+        if (req) req.call(vf).then(() => { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); setTimeout(mostrarBotonSalir, 150); }).catch(() => {});
       }
     } else if (txt.includes("MODO CINE") || btn.id === "btnCinema") {
       e.preventDefault(); e.stopPropagation();

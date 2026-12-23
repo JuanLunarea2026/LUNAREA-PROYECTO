@@ -57,3 +57,13 @@
   .video-frame:fullscreen, .video-frame:-webkit-full-screen { width: 100vw !important; height: 100vh !important; background: #000 !important; display: flex !important; align-items: center !important; justify-content: center !important; }
   .video-frame:fullscreen iframe, .video-frame:-webkit-full-screen iframe { position: relative !important; inset: auto !important; width: 100% !important; height: 100% !important; display: block !important; opacity: 1 !important; visibility: visible !important; }
 }
+@media (max-width: 900px) {
+  .video-frame:fullscreen #mobileExitFullscreenBtn.visible,
+  .video-frame:-webkit-full-screen #mobileExitFullscreenBtn.visible {
+    display: inline-flex !important;
+    position: fixed !important;
+    top: 14px !important;
+    right: 14px !important;
+    z-index: 2147483647 !important;
+  }
+}
