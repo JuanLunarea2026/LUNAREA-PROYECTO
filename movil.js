@@ -139,3 +139,14 @@
     }
   });
 })();
+(function() {
+  if (window.innerWidth > 900) return;
+  setInterval(() => {
+    const btn = document.getElementById("mobileExitFullscreenBtn");
+    if (btn) {
+      btn.style.setProperty("left", "16px", "important");
+      btn.style.setProperty("right", "auto", "important");
+      btn.style.setProperty("top", "16px", "important");
+    }
+  }, 200);
+})();
