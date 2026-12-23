@@ -31,3 +31,13 @@
   #legalFooterBar * { position: static !important; font-size: 9px !important; line-height: 1.3 !important; }
   #investorAudioCtrl { position: fixed !important; bottom: 6px !important; left: 6px !important; transform: scale(0.78) !important; transform-origin: bottom left !important; z-index: 990 !important; }
 }
+@media (max-width: 900px) {
+  body.fullscreen-movil::before { content: ""; position: fixed !important; inset: 0 !important; background: #000 !important; z-index: 9990 !important; }
+  body.fullscreen-movil #dossierShell { z-index: 9992 !important; }
+  body.fullscreen-movil #dossierShell > *:not(.video-slot-fixed),
+  body.fullscreen-movil #investorAudioCtrl { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+  body.fullscreen-movil .video-slot-fixed { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-width: 100vw !important; max-height: 100vh !important; margin: 0 !important; padding: 0 !important; z-index: 9995 !important; display: flex !important; align-items: center !important; justify-content: center !important; background: #000 !important; }
+  body.fullscreen-movil .video-frame { width: 100vw !important; height: 100vh !important; max-width: 100vw !important; max-height: 100vh !important; aspect-ratio: auto !important; margin: 0 !important; }
+  body.fullscreen-movil #mobileTopTouchSensor { display: block !important; }
+  body.fullscreen-movil #mobileExitFullscreenBtn.visible { display: inline-flex !important; }
+}

@@ -34,7 +34,7 @@
 
   let hideTimer = null;
   function mostrarBotonSalir() {
-    if (!document.body.classList.contains("cinema-active")) { exitBtn.classList.remove("visible"); return; }
+    if (!document.body.classList.contains("cinema-active") && !document.body.classList.contains("fullscreen-movil")) { exitBtn.classList.remove("visible"); return; }
     exitBtn.classList.add("visible");
     clearTimeout(hideTimer);
     hideTimer = setTimeout(() => { exitBtn.classList.remove("visible"); }, 3500);
@@ -43,7 +43,7 @@
   exitBtn.addEventListener("click", (e) => {
     e.preventDefault(); e.stopPropagation();
     exitBtn.classList.remove("visible");
-    document.body.classList.remove("cinema-active");
+    document.body.classList.remove("cinema-active", "fullscreen-movil");
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", code: "Escape", keyCode: 27, bubbles: true }));
   });
 
@@ -54,8 +54,14 @@
     const btn = e.target.closest("button");
     if (!btn || btn === exitBtn) return;
     const txt = (btn.innerText || "").toUpperCase();
-    if (txt.includes("PANTALLA COMPLETA") || txt.includes("MODO CINE") || btn.id === "btnCinema") {
+    if (txt.includes("PANTALLA COMPLETA")) {
       e.preventDefault(); e.stopPropagation();
+      document.body.classList.remove("cinema-active");
+      document.body.classList.add("fullscreen-movil");
+      mostrarBotonSalir();
+    } else if (txt.includes("MODO CINE") || btn.id === "btnCinema") {
+      e.preventDefault(); e.stopPropagation();
+      document.body.classList.remove("fullscreen-movil");
       document.body.classList.add("cinema-active");
       const vf = document.querySelector(".video-frame");
       if (vf) vf.scrollIntoView({ behavior: "smooth", block: "center" });
