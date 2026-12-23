@@ -1,26 +1,38 @@
 (function() {
+  // 1. BUCLE INFINITO DE MÚSICA (Móvil y PC) RESPETANDO SIEMPRE STOP Y PLAY DE VIDEO
+  function blindarBucleAudio() {
+    const bgAudio = document.getElementById('bgMusicPlayer');
+    if (!bgAudio || bgAudio.dataset.loopOk) return;
+    bgAudio.dataset.loopOk = 'true';
+    bgAudio.loop = true;
+
+    bgAudio.addEventListener('timeupdate', () => {
+      if (!bgAudio.paused && bgAudio.duration && bgAudio.currentTime >= bgAudio.duration - 0.18) {
+        bgAudio.currentTime = 0.05;
+        bgAudio.play().catch(() => {});
+      }
+    });
+
+    bgAudio.addEventListener('ended', () => {
+      bgAudio.currentTime = 0.05;
+      bgAudio.play().catch(() => {});
+    });
+  }
+  blindarBucleAudio();
+  document.addEventListener('DOMContentLoaded', blindarBucleAudio);
+
   if (window.innerWidth > 900) return;
 
-  // Ocultar el bloque principal mientras dura la intro de LUNAREA para que no se vea deformado detrás
-  const aplicarVeloIntro = () => {
-    const shell = document.getElementById('dossierShell');
-    if (shell && !shell.dataset.introLista) {
-      shell.classList.add('esperando-intro');
-    }
-  };
-  aplicarVeloIntro();
-
+  // 2. MOSTRAR EL CONTENIDO YA ORDENADO CUANDO ACABE LA INTRO DE LUNAREA (5.2s)
   setTimeout(() => {
     const shell = document.getElementById('dossierShell');
-    if (shell) {
-      shell.dataset.introLista = 'true';
-      shell.classList.remove('esperando-intro');
-    }
+    if (shell) shell.classList.add('intro-terminada');
   }, 5200);
 
-  // 1. ARRANCAR MÚSICA AL PRIMER TOQUE RESPETANDO SU VOLUMEN ORIGINAL
+  // 3. ARRANCAR MÚSICA AL PRIMER TOQUE RESPETANDO SU VOLUMEN ORIGINAL
   let audioIniciado = false;
   function activarAudioMovil() {
+    blindarBucleAudio();
     const bgAudio = document.getElementById('bgMusicPlayer');
     if (!bgAudio || audioIniciado) return;
     bgAudio.muted = false;
@@ -34,43 +46,53 @@
     document.addEventListener(evt, activarAudioMovil, { once: true, passive: true });
   });
 
-  // 2. BOTÓN "✕ Salir" QUE SOLO APARECE AL TOCAR LA PANTALLA EN MODO CINE / PANTALLA COMPLETA
-  function crearBotonSalida() {
+  // 4. MODO CINE REAL Y BOTÓN "✕ Salir" EN MODO CINE + PANTALLA COMPLETA
+  function configurarModosVideo() {
     if (document.getElementById('mobileExitFullscreenBtn')) return;
+
+    const topSensor = document.createElement('div');
+    topSensor.id = 'mobileTopTouchSensor';
+    document.body.appendChild(topSensor);
+
     const exitBtn = document.createElement('button');
     exitBtn.id = 'mobileExitFullscreenBtn';
     exitBtn.innerText = '✕ Salir';
     document.body.appendChild(exitBtn);
 
-    let enModoExpandido = false;
+    let modoActivo = false;
     let hideTimer = null;
 
-    function mostrarTemporalmente() {
-      if (!enModoExpandido) {
-        exitBtn.style.display = 'none';
-        return;
-      }
+    function mostrarBotonSalir() {
+      if (!modoActivo) return;
       exitBtn.style.display = 'block';
       clearTimeout(hideTimer);
       hideTimer = setTimeout(() => {
         exitBtn.style.display = 'none';
-      }, 3000);
+      }, 3500);
+    }
+
+    function activarModoCineMovil() {
+      modoActivo = true;
+      topSensor.style.display = 'block';
+      const vf = document.querySelector('.video-frame');
+      if (vf) vf.classList.add('movil-cine-activo');
+      mostrarBotonSalir();
     }
 
     function salirDeTodo() {
-      enModoExpandido = false;
+      modoActivo = false;
+      topSensor.style.display = 'none';
       exitBtn.style.display = 'none';
       clearTimeout(hideTimer);
-      if (document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
-      }
-      if (document.webkitFullscreenElement) {
-        document.webkitExitFullscreen();
-      }
-      document.body.classList.remove('cinema-mode', 'modo-cine', 'fullscreen-active');
-      document.querySelectorAll('[class*="cinema"], [class*="fullscreen"]').forEach(el => {
-        el.classList.remove('cinema-mode', 'modo-cine', 'fullscreen-active', 'active');
-      });
+
+      const vf = document.querySelector('.video-frame');
+      if (vf) vf.classList.remove('movil-cine-activo');
+
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      if (document.webkitFullscreenElement) document.webkitExitFullscreen();
+
+      const origClose = document.querySelector('[id*="closeCinema"], [class*="close-cinema"], .btn-float-menu');
+      if (origClose) origClose.click();
     }
 
     exitBtn.addEventListener('click', (e) => {
@@ -78,36 +100,36 @@
       salirDeTodo();
     });
 
-    // Detectar entrada/salida en Pantalla Completa nativa
-    const checkNativeFS = () => {
-      enModoExpandido = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-      if (enModoExpandido) mostrarTemporalmente();
-      else exitBtn.style.display = 'none';
-    };
-    document.addEventListener('fullscreenchange', checkNativeFS);
-    document.addEventListener('webkitfullscreenchange', checkNativeFS);
+    topSensor.addEventListener('touchstart', mostrarBotonSalir, { passive: true });
+    topSensor.addEventListener('click', mostrarBotonSalir);
 
-    // Detectar clic en los botones Pantalla Completa o Modo Cine
     document.addEventListener('click', (e) => {
       const txt = (e.target.innerText || '').toUpperCase();
-      if (txt.includes('PANTALLA COMPLETA') || txt.includes('MODO CINE')) {
-        enModoExpandido = true;
-        mostrarTemporalmente();
-      } else if (enModoExpandido && e.target !== exitBtn) {
-        mostrarTemporalmente();
+      if (txt.includes('MODO CINE')) {
+        activarModoCineMovil();
+      } else if (txt.includes('PANTALLA COMPLETA')) {
+        modoActivo = true;
+        topSensor.style.display = 'block';
+        mostrarBotonSalir();
       }
     });
 
-    // Al tocar la pantalla mientras estás en Modo Cine / Pantalla Completa, mostrar 3 segundos
-    document.addEventListener('touchstart', () => {
-      if (enModoExpandido) mostrarTemporalmente();
-    }, { passive: true });
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && !document.querySelector('.movil-cine-activo')) {
+        salirDeTodo();
+      }
+    });
+    document.addEventListener('webkitfullscreenchange', () => {
+      if (!document.webkitFullscreenElement && !document.querySelector('.movil-cine-activo')) {
+        salirDeTodo();
+      }
+    });
   }
 
-  // 3. ORDENAR PIE DE PÁGINA Y ELIMINAR PUNTOS AZULES
+  // 5. ORDENAR PIE DE PÁGINA Y ELIMINAR PUNTOS AZULES
   function ordenarPieMovil() {
-    aplicarVeloIntro();
-    crearBotonSalida();
+    blindarBucleAudio();
+    configurarModosVideo();
     const shell = document.getElementById('dossierShell') || document.body;
     let footerBox = document.getElementById('mobileBottomFooter');
     if (!footerBox) {
@@ -162,4 +184,3 @@
     if (++n > 20) clearInterval(t);
   }, 150);
 })();
-

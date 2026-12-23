@@ -36,10 +36,17 @@
     background-position: center !important;
   }
 
-  /* Ocultar el bloque principal mientras dura la intro de LUNAREA para que no se vea deformado detrás */
-  #dossierShell.esperando-intro {
+  /* Ocultar contenido desde el milisegundo 0 hasta que acabe la intro de LUNAREA */
+  #dossierShell:not(.intro-terminada) {
     opacity: 0 !important;
+    visibility: hidden !important;
     pointer-events: none !important;
+  }
+  #dossierShell.intro-terminada {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transition: opacity 0.6s ease !important;
   }
 
   /* Contenedor principal */
@@ -55,7 +62,6 @@
     height: auto !important;
     margin: 0 !important;
     padding: 10px 8px !important;
-    transition: opacity 0.6s ease !important;
   }
 
   /* Eliminar puntos azules de esquina y controles flotantes del video */
@@ -126,19 +132,58 @@
     margin: 4px 3px !important;
   }
 
+  /* Modo Cine real en móvil */
+  .video-frame.movil-cine-activo {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #000000 !important;
+    z-index: 99990 !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+  .video-frame.movil-cine-activo iframe,
+  .video-frame.movil-cine-activo #player {
+    position: absolute !important;
+    top: 50% !important;
+    left: 0 !important;
+    transform: translateY(-50%) !important;
+    width: 100vw !important;
+    height: 56.25vw !important;
+    max-height: 100vh !important;
+  }
+
+  /* Franja táctil superior invisible para detectar toque sobre el vídeo */
+  #mobileTopTouchSensor {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 55px !important;
+    z-index: 99995 !important;
+    background: transparent !important;
+    display: none;
+  }
+
   /* Botón elegante de salida SOLO al tocar la pantalla dentro de Pantalla Completa / Modo Cine */
   #mobileExitFullscreenBtn {
     position: fixed !important;
     top: 12px !important;
     right: 12px !important;
     z-index: 999999 !important;
-    background: rgba(12, 12, 16, 0.72) !important;
+    background: rgba(12, 12, 16, 0.78) !important;
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
-    color: rgba(255, 255, 255, 0.9) !important;
-    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
     border-radius: 20px !important;
-    padding: 6px 13px !important;
+    padding: 7px 14px !important;
     font-size: 11px !important;
     font-weight: 600 !important;
     letter-spacing: 0.5px !important;
