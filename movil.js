@@ -43,24 +43,18 @@
   exitBtn.addEventListener("click", (e) => {
     e.preventDefault(); e.stopPropagation();
     exitBtn.classList.remove("visible");
-    if (typeof window.toggleCinemaMode === "function") window.toggleCinemaMode(true);
-    else document.body.classList.remove("cinema-active");
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", code: "Escape", keyCode: 27, bubbles: true }));
+    document.body.classList.remove("cinema-active");
   });
 
   topSensor.addEventListener("touchstart", mostrarBotonSalir, { passive: true });
   topSensor.addEventListener("click", mostrarBotonSalir);
 
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("button");
-    if (!btn || btn === exitBtn) return;
-    const txt = (btn.innerText || "").toUpperCase();
-    if (txt.includes("PANTALLA COMPLETA") || txt.includes("MODO CINE") || btn.id === "btnCinema") {
-      e.preventDefault(); e.stopPropagation();
-      if (typeof window.toggleCinemaMode === "function") window.toggleCinemaMode();
-      else document.body.classList.toggle("cinema-active");
-      setTimeout(mostrarBotonSalir, 100);
-    }
-  }, true);
+  const obs = new MutationObserver(() => {
+    if (document.body.classList.contains("cinema-active")) mostrarBotonSalir();
+    else exitBtn.classList.remove("visible");
+  });
+  obs.observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
   function ordenarPieMovil() {
     blindarBucleAudio();
@@ -80,5 +74,5 @@
   ordenarPieMovil();
   document.addEventListener("DOMContentLoaded", ordenarPieMovil);
   let n = 0;
-  const t = setInterval(() => { ordenarPieMovil(); if (++n > 20) clearInterval(t); }, 150);
+  const t = setInterval(() => { ordenarPieMovil(); if (++n > 25) clearInterval(t); }, 150);
 })();
