@@ -56,7 +56,7 @@
     const txt = (btn.innerText || "").toUpperCase();
     if (txt.includes("PANTALLA COMPLETA")) {
       e.preventDefault(); e.stopPropagation();
-      document.body.classList.remove("cinema-active");
+      document.body.classList.remove("cinema-active", "fullscreen-movil");
       document.body.classList.add("fullscreen-movil");
       mostrarBotonSalir();
     } else if (txt.includes("MODO CINE") || btn.id === "btnCinema") {
