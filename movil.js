@@ -56,7 +56,7 @@
     const txt = (btn.innerText || "").toUpperCase();
     if (txt.includes("PANTALLA COMPLETA")) {
       e.preventDefault(); e.stopPropagation();
-      document.body.classList.remove("cinema-active", "fullscreen-movil");
+      document.body.classList.remove("cinema-active");
       document.body.classList.add("fullscreen-movil");
       mostrarBotonSalir();
     } else if (txt.includes("MODO CINE") || btn.id === "btnCinema") {
@@ -81,16 +81,4 @@
   document.addEventListener("DOMContentLoaded", ordenarPieMovil);
   let n = 0;
   const t = setInterval(() => { ordenarPieMovil(); if (++n > 20) clearInterval(t); }, 150);
-})();
-(function() {
-  if (window.innerWidth > 900) return;
-  const fixYT = setInterval(() => {
-    const ifr = document.querySelector(".video-frame iframe");
-    if (ifr) {
-      clearInterval(fixYT);
-      ifr.setAttribute("allowfullscreen", "true");
-      ifr.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
-      if (ifr.src) ifr.src = ifr.src;
-    }
-  }, 300);
 })();
