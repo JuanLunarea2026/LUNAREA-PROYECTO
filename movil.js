@@ -99,3 +99,15 @@
     if (fm) fm.remove();
   }, 300);
 })();
+(function() {
+  if (window.innerWidth > 900) return;
+  setInterval(() => {
+    const fm = document.getElementById("btnFloatMenu");
+    if (fm) fm.remove();
+    document.querySelectorAll("button").forEach(b => {
+      if (b.id !== "mobileExitFullscreenBtn" && (b.innerText || "").trim().toUpperCase().includes("CERRAR") && !b.closest("#zoomModal") && !b.closest(".gallery-viewer")) {
+        b.style.setProperty("display", "none", "important");
+      }
+    });
+  }, 300);
+})();
