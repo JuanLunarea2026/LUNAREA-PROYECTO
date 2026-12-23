@@ -36,6 +36,12 @@
     background-position: center !important;
   }
 
+  /* Ocultar el bloque principal mientras dura la intro de LUNAREA para que no se vea deformado detrás */
+  #dossierShell.esperando-intro {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
   /* Contenedor principal */
   #dossierShell, .dossier-shell {
     position: relative !important;
@@ -49,17 +55,30 @@
     height: auto !important;
     margin: 0 !important;
     padding: 10px 8px !important;
+    transition: opacity 0.6s ease !important;
   }
 
-  /* Ocultar puntos azules de esquina, manejadores de edición y botón flotante Capítulos */
+  /* Eliminar puntos azules de esquina y controles flotantes del video */
+  .video-frame > div:not(#player):not(.video-overlay-menu),
+  .video-slot-fixed > div:not(.video-frame),
+  .video-frame span,
   #btnFloatMenu, .btn-float-menu, #videoOverlayMenu, .video-overlay-menu,
-  .resize-handle, [class*="handle"], [class*="dot"], [id*="Handle"] {
+  [style*="border-radius: 50%"], [style*="border-radius:50%"] {
     display: none !important;
     opacity: 0 !important;
+    visibility: hidden !important;
     pointer-events: none !important;
   }
 
-  /* Títulos y subtítulos realmente pequeños y proporcionados */
+  /* Mantener visible solo el botón circular de audio */
+  #btnMainAudioToggle, #investorAudioCtrl * {
+    display: inline-flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  /* Títulos y subtítulos compactos */
   .header-area {
     margin-bottom: 8px !important;
     padding: 0 2px !important;
@@ -89,6 +108,9 @@
     inset: 0 !important;
     width: 100% !important;
     height: 100% !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
 
   /* Botones de Modo Cine y Pantalla Completa compactos */
@@ -102,6 +124,26 @@
     align-items: center !important;
     justify-content: center !important;
     margin: 4px 3px !important;
+  }
+
+  /* Botón elegante de salida SOLO al tocar la pantalla dentro de Pantalla Completa / Modo Cine */
+  #mobileExitFullscreenBtn {
+    position: fixed !important;
+    top: 12px !important;
+    right: 12px !important;
+    z-index: 999999 !important;
+    background: rgba(12, 12, 16, 0.72) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 20px !important;
+    padding: 6px 13px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px !important;
+    font-family: 'Montserrat', sans-serif !important;
+    display: none;
   }
 
   /* Encabezados y botones de sección */
