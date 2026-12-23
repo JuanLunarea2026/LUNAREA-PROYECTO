@@ -182,3 +182,79 @@
     z-index: 990 !important;
   }
 }
+
+/* OCULTAR TODO DETRÁS DE LA INTRO (PRIMEROS 5.2s) */
+@media (max-width: 900px) {
+  body:not(.intro-terminada) > #dossierShell,
+  body:not(.intro-terminada) > button,
+  body:not(.intro-terminada) > footer,
+  body:not(.intro-terminada) > div:not(#bgContainer):not(#bgOverlay):not([id*="intro"]):not([class*="intro"]) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+  body.intro-terminada > #dossierShell {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: opacity 0.5s ease !important;
+  }
+
+  /* MODO CINE Y PANTALLA COMPLETA CON SALIDA AL TOCAR ARRIBA */
+  .video-frame.movil-cine-activo {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #000000 !important;
+    z-index: 2147483640 !important;
+    border: none !important;
+  }
+  .video-frame.movil-cine-activo iframe,
+  .video-frame.movil-cine-activo #player {
+    position: absolute !important;
+    top: 50% !important;
+    left: 0 !important;
+    transform: translateY(-50%) !important;
+    width: 100vw !important;
+    height: 56.25vw !important;
+    max-height: 100vh !important;
+    z-index: 2147483641 !important;
+  }
+  #mobileTopTouchSensor {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 75px !important;
+    z-index: 2147483645 !important;
+    background: transparent !important;
+    display: none !important;
+  }
+  #mobileTopTouchSensor.activo {
+    display: block !important;
+  }
+  #mobileExitFullscreenBtn {
+    position: fixed !important;
+    top: 14px !important;
+    right: 14px !important;
+    z-index: 2147483647 !important;
+    background: rgba(15, 15, 20, 0.85) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    border-radius: 22px !important;
+    padding: 8px 16px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    font-family: 'Montserrat', sans-serif !important;
+    display: none !important;
+  }
+  #mobileExitFullscreenBtn.visible {
+    display: inline-flex !important;
+  }
+}

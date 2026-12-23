@@ -53,3 +53,76 @@
     });
   });
 })();
+
+(function() {
+  if (window.innerWidth > 900) return;
+
+  // 1. Mostrar contenido cuando termine la intro (5.2s)
+  setTimeout(() => {
+    document.body.classList.add('intro-terminada');
+  }, 5200);
+
+  // 2. Configurar salida de Modo Cine y Pantalla Completa al tocar arriba
+  const topSensor = document.createElement('div');
+  topSensor.id = 'mobileTopTouchSensor';
+  document.body.appendChild(topSensor);
+
+  const exitBtn = document.createElement('button');
+  exitBtn.id = 'mobileExitFullscreenBtn';
+  exitBtn.innerText = '✕ Salir';
+  document.body.appendChild(exitBtn);
+
+  let modoActivo = false;
+  let hideTimer = null;
+
+  function mostrarBotonSalir() {
+    if (!modoActivo) {
+      exitBtn.classList.remove('visible');
+      return;
+    }
+    exitBtn.classList.add('visible');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      exitBtn.classList.remove('visible');
+    }, 3500);
+  }
+
+  function entrarModoExpandido() {
+    modoActivo = true;
+    topSensor.classList.add('activo');
+    const vf = document.querySelector('.video-frame');
+    if (vf) vf.classList.add('movil-cine-activo');
+    mostrarBotonSalir();
+  }
+
+  function salirDeTodo() {
+    modoActivo = false;
+    topSensor.classList.remove('activo');
+    exitBtn.classList.remove('visible');
+    clearTimeout(hideTimer);
+    const vf = document.querySelector('.video-frame');
+    if (vf) vf.classList.remove('movil-cine-activo');
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (document.webkitFullscreenElement) document.webkitExitFullscreen();
+  }
+
+  exitBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    salirDeTodo();
+  });
+
+  topSensor.addEventListener('touchstart', mostrarBotonSalir, { passive: true });
+  topSensor.addEventListener('click', mostrarBotonSalir);
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn || btn === exitBtn) return;
+    const txt = (btn.innerText || '').toUpperCase();
+    if (txt.includes('PANTALLA COMPLETA') || txt.includes('MODO CINE')) {
+      e.preventDefault();
+      e.stopPropagation();
+      entrarModoExpandido();
+    }
+  }, true);
+})();
