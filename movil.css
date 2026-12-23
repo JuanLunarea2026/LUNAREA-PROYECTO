@@ -10,7 +10,7 @@
     width: 100% !important;
   }
 
-  /* Fondo adaptado a toda la pantalla del móvil */
+  /* Fondo adaptado a toda la pantalla */
   #bgContainer, #bgOverlay {
     position: fixed !important;
     top: 0 !important;
@@ -19,9 +19,7 @@
     height: 100vh !important;
     z-index: -2 !important;
   }
-  #bgOverlay {
-    z-index: -1 !important;
-  }
+  #bgOverlay { z-index: -1 !important; }
   .bg-layer {
     width: 100% !important;
     height: 100% !important;
@@ -29,7 +27,7 @@
     background-position: center center !important;
   }
 
-  /* Contenedor principal ajustado al borde */
+  /* Contenedor principal */
   #dossierShell, .dossier-shell {
     position: relative !important;
     top: auto !important;
@@ -44,15 +42,10 @@
     padding: 10px 8px !important;
   }
 
-  /* Quitar posiciones fijas que montan elementos */
-  #dossierShell > *,
-  #dossierShell div,
-  #dossierShell button,
+  /* Quitar posiciones fijas solo en bloques internos, respetando modales y ocultos */
+  #dossierShell > div:not(.oculto):not(.hidden-view):not(#zoomModal),
   #dossierShell footer,
-  [style*="position: fixed"],
-  [style*="position:fixed"],
-  [style*="position: absolute"],
-  [style*="position:absolute"] {
+  #dossierShell > button {
     position: relative !important;
     top: auto !important;
     left: auto !important;
@@ -61,23 +54,28 @@
     transform: none !important;
   }
 
-  /* Título y subtítulo compactos (2-3 líneas máximo) */
+  /* Ocultar el menú de capítulos flotante encima del video */
+  #videoOverlayMenu, .video-overlay-menu.oculto, .hidden-view {
+    display: none !important;
+  }
+
+  /* Títulos y subtítulos compactos */
   .header-area {
-    margin-bottom: 10px !important;
+    margin-bottom: 8px !important;
     padding: 0 2px !important;
   }
-  .main-title, h1 {
+  #visTitle, .main-title, h1 {
     font-size: 16px !important;
     line-height: 1.25 !important;
     margin-bottom: 4px !important;
   }
-  .main-sub, .header-area p {
+  #visSub, .main-sub {
     font-size: 11px !important;
     line-height: 1.3 !important;
   }
 
-  /* Vídeo al 100% de ancho real */
-  .video-frame {
+  /* Vídeo al 100% de ancho */
+  .video-slot-fixed, .video-frame {
     position: relative !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -93,13 +91,11 @@
     height: 100% !important;
   }
 
-  /* Encabezados de sección */
+  /* Encabezados y botones de sección */
   .section-heading {
     font-size: 13px !important;
     margin: 14px 0 8px 0 !important;
   }
-
-  /* Botones de capítulos, escenografía y plan económico */
   .btn-grid {
     display: flex !important;
     flex-direction: column !important;
@@ -114,8 +110,8 @@
     margin: 0 !important;
   }
 
-  /* Botones de Modo Cine, Pantalla Completa y Contacto más discretos */
-  #dossierShell button:not(.v-btn):not(.a-btn):not(.f-btn) {
+  /* Botones secundarios (Contacto, Modo Cine, Pantalla Completa) */
+  #dossierShell button:not(.v-btn):not(.a-btn):not(.f-btn):not(.gv-btn) {
     width: auto !important;
     display: inline-block !important;
     font-size: 10px !important;
@@ -123,15 +119,54 @@
     margin: 4px 3px !important;
   }
 
-  /* Pie de página legal en pocas líneas ocupando todo el ancho */
+  /* Visor de galería (Vestuario, Escenografía, Económico) y zoom directo con dedos */
+  .gallery-viewer.open {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 9998 !important;
+    margin: 0 !important;
+    padding: 14px 10px !important;
+    background: rgba(9, 9, 11, 0.96) !important;
+    overflow: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .gallery-viewer img, #zoomModal img {
+    max-width: 100% !important;
+    max-height: 75vh !important;
+    object-fit: contain !important;
+    touch-action: pan-x pan-y pinch-zoom !important;
+  }
+
+  /* Modal a pantalla completa (Contacto y Ampliar) */
+  #zoomModal[style*="flex"], #zoomModal[style*="block"] {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 9999 !important;
+    background: rgba(0, 0, 0, 0.96) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px !important;
+  }
+
+  /* Pie de página legal en 2 líneas limpias sin saltos forzados */
   footer, #dossierShell footer, #dossierShell p:last-of-type {
     width: 100% !important;
     max-width: 100% !important;
-    padding: 6px 2px !important;
-    margin: 8px 0 0 0 !important;
+    padding: 8px 4px !important;
+    margin: 10px 0 0 0 !important;
     font-size: 9px !important;
-    line-height: 1.35 !important;
+    line-height: 1.4 !important;
     text-align: center !important;
+  }
+  footer br, #dossierShell p:last-of-type br {
+    display: none !important;
   }
 
   /* Reproductor de audio abajo discreto */
@@ -139,8 +174,8 @@
     position: fixed !important;
     bottom: 6px !important;
     left: 6px !important;
-    transform: scale(0.82) !important;
+    transform: scale(0.8) !important;
     transform-origin: bottom left !important;
-    z-index: 999 !important;
+    z-index: 990 !important;
   }
 }
