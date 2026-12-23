@@ -1,4 +1,19 @@
 (function() {
+  document.addEventListener("click", (e) => {
+    const vbtn = e.target.closest("button.v-btn");
+    if (vbtn && (vbtn.innerText || "").toUpperCase().includes("CONTACTO")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      document.querySelectorAll("button.v-btn").forEach(b => b.classList.remove("active"));
+      vbtn.classList.add("active");
+      const ifr = document.querySelector(".video-frame iframe");
+      if (ifr && ifr.contentWindow) {
+        ifr.contentWindow.postMessage(JSON.stringify({ event: "command", func: "seekTo", args: [394, true] }), "*");
+        ifr.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
+      }
+    }
+  }, true);
+
   function blindarBucleAudio() {
     const bgAudio = document.getElementById("bgMusicPlayer");
     if (!bgAudio || bgAudio.dataset.loopOk) return;
