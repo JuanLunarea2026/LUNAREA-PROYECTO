@@ -150,3 +150,10 @@
     }
   }, 200);
 })();
+(function() {
+  if (window.innerWidth > 900) return;
+  setInterval(() => {
+    const wl = document.getElementById("mobileTouchWakeLayer");
+    if (wl) wl.remove();
+  }, 200);
+})();
