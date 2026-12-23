@@ -99,12 +99,7 @@
     const lBar = document.getElementById("legalFooterBar");
     if (shell && cBtn && cBtn.parentElement !== shell) shell.appendChild(cBtn);
     if (shell && lBar && lBar.parentElement !== shell) shell.appendChild(lBar);
-    const vf = document.querySelector(".video-frame");
-    if (vf) {
-      Array.from(vf.children).forEach(el => {
-        if (el.tagName !== "IFRAME" && el.id !== "player" && el.id !== "mobileExitFullscreenBtn") el.remove();
-      });
-    }
+
     document.querySelectorAll("button, div, span").forEach(el => {
       if (el.id !== "mobileExitFullscreenBtn" && !el.closest("#zoomModal") && !el.closest(".gallery-viewer") && el.children.length === 0) {
         const t = (el.innerText || "").trim().toUpperCase();
