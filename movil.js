@@ -50,23 +50,18 @@
   topSensor.addEventListener("touchstart", mostrarBotonSalir, { passive: true });
   topSensor.addEventListener("click", mostrarBotonSalir);
 
-  // Interceptar Pantalla Completa en móvil para usar el mismo Modo Cine con salida ✕ Salir
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("button");
     if (!btn || btn === exitBtn) return;
     const txt = (btn.innerText || "").toUpperCase();
-    if (txt.includes("PANTALLA COMPLETA")) {
+    if (txt.includes("PANTALLA COMPLETA") || txt.includes("MODO CINE") || btn.id === "btnCinema") {
       e.preventDefault(); e.stopPropagation();
       document.body.classList.add("cinema-active");
+      const vf = document.querySelector(".video-frame");
+      if (vf) vf.scrollIntoView({ behavior: "smooth", block: "center" });
       mostrarBotonSalir();
     }
   }, true);
-
-  const obs = new MutationObserver(() => {
-    if (document.body.classList.contains("cinema-active")) mostrarBotonSalir();
-    else exitBtn.classList.remove("visible");
-  });
-  obs.observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
   function ordenarPieMovil() {
     blindarBucleAudio();
