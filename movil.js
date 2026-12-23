@@ -23,21 +23,32 @@
 
   setTimeout(() => { document.body.classList.add("intro-terminada"); }, 5200);
 
+  const wakeLayer = document.createElement("div");
+  wakeLayer.id = "mobileTouchWakeLayer";
+  document.body.appendChild(wakeLayer);
+
   const exitBtn = document.createElement("button");
   exitBtn.id = "mobileExitFullscreenBtn";
   exitBtn.innerText = "✕ Salir";
-  document.body.appendChild(exitBtn);
+  document.body.appendChild(wakeLayer); document.body.appendChild(exitBtn);
 
   let hideTimer = null;
   function mostrarBotonSalir() {
     if (!document.body.classList.contains("cinema-active") && !document.fullscreenElement && !document.webkitFullscreenElement) {
       exitBtn.classList.remove("visible");
+      wakeLayer.classList.remove("active");
       return;
     }
     exitBtn.classList.add("visible");
+    wakeLayer.classList.remove("active");
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => { exitBtn.classList.remove("visible"); }, 3000);
+    hideTimer = setTimeout(() => {
+      exitBtn.classList.remove("visible");
+      wakeLayer.classList.add("active");
+    }, 3000);
   }
+  wakeLayer.addEventListener("touchstart", (e) => { e.preventDefault(); mostrarBotonSalir(); }, { passive: false });
+  wakeLayer.addEventListener("click", (e) => { e.preventDefault(); mostrarBotonSalir(); });
 
   function salirDeTodo() {
     exitBtn.classList.remove("visible");
@@ -45,7 +56,7 @@
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
     if (screen.orientation && screen.orientation.unlock) try { screen.orientation.unlock(); } catch(err) {}
-    document.body.appendChild(exitBtn);
+    document.body.appendChild(wakeLayer); document.body.appendChild(exitBtn);
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", code: "Escape", keyCode: 27, bubbles: true }));
   }
 
@@ -75,7 +86,7 @@
       document.body.classList.remove("cinema-active");
       const vf = document.querySelector(".video-frame");
       if (vf) {
-        vf.appendChild(exitBtn);
+        vf.appendChild(wakeLayer); vf.appendChild(exitBtn);
         const req = vf.requestFullscreen || vf.webkitRequestFullscreen;
         if (req) req.call(vf).then(() => {
           if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
@@ -84,7 +95,7 @@
       }
     } else if (txt.includes("MODO CINE") || btn.id === "btnCinema") {
       e.preventDefault(); e.stopPropagation();
-      document.body.appendChild(exitBtn);
+      document.body.appendChild(wakeLayer); document.body.appendChild(exitBtn);
       document.body.classList.add("cinema-active");
       const vf = document.querySelector(".video-frame");
       if (vf) vf.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -102,7 +113,7 @@
     const vf = document.querySelector(".video-frame");
     if (vf) {
       Array.from(vf.children).forEach(el => {
-        if (el.tagName !== "IFRAME" && el.id !== "player" && el.id !== "mobileExitFullscreenBtn") el.remove();
+        if (el.tagName !== "IFRAME" && el.id !== "player" && el.id !== "mobileExitFullscreenBtn" && el.id !== "mobileTouchWakeLayer") el.remove();
       });
     }
     document.querySelectorAll("button, div, span").forEach(el => {
