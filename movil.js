@@ -92,3 +92,10 @@
   let n = 0;
   const t = setInterval(() => { ordenarPieMovil(); if (++n > 20) clearInterval(t); }, 150);
 })();
+(function() {
+  if (window.innerWidth > 900) return;
+  setInterval(() => {
+    const fm = document.getElementById("btnFloatMenu");
+    if (fm) fm.remove();
+  }, 300);
+})();
