@@ -1,7 +1,8 @@
 (function() {
   let userStoppedAudio = false;
+  let videoPlaying = false;
 
-  // 1. BUCLE INFINITO Y REANUDACIÓN TRAS PAUSAR VIDEO (Móvil y PC)
+  // 1. BUCLE INFINITO DE MÚSICA Y REANUDACIÓN TRAS PAUSAR/TERMINAR VIDEO
   function blindarBucleAudio() {
     const bgAudio = document.getElementById('bgMusicPlayer');
     if (!bgAudio || bgAudio.dataset.loopOk) return;
@@ -16,7 +17,7 @@
     });
 
     bgAudio.addEventListener('ended', () => {
-      if (!userStoppedAudio) {
+      if (!userStoppedAudio && !videoPlaying) {
         bgAudio.currentTime = 0.05;
         bgAudio.play().catch(() => {});
       }
@@ -32,28 +33,29 @@
   blindarBucleAudio();
   document.addEventListener('DOMContentLoaded', blindarBucleAudio);
 
-  // Detectar pausa/fin del reproductor de YouTube para reanudar la música de fondo
-  let ytHooked = false;
-  setInterval(() => {
-    if (!ytHooked && window.player && typeof window.player.addEventListener === 'function') {
-      ytHooked = true;
-      window.player.addEventListener('onStateChange', (event) => {
-        const bgAudio = document.getElementById('bgMusicPlayer');
-        if (!bgAudio) return;
-        // 2 = PAUSED, 0 = ENDED
-        if ((event.data === 2 || event.data === 0) && !userStoppedAudio) {
+  // Escuchar mensajes directos del iframe de YouTube (Play = 1, Pausa = 2, Fin = 0)
+  window.addEventListener('message', (e) => {
+    if (!e.data) return;
+    try {
+      const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+      const state = data && data.info && typeof data.info.playerState === 'number' ? data.info.playerState : null;
+      const bgAudio = document.getElementById('bgMusicPlayer');
+      if (state === 1) {
+        videoPlaying = true;
+      } else if ((state === 2 || state === 0) && bgAudio) {
+        videoPlaying = false;
+        if (!userStoppedAudio) {
           bgAudio.play().catch(() => {});
         }
-      });
-    }
-  }, 1000);
+      }
+    } catch(err) {}
+  });
 
   if (window.innerWidth > 900) return;
 
-  // 2. MOSTRAR EL CONTENIDO YA ORDENADO CUANDO ACABE LA INTRO DE LUNAREA (5.2s)
+  // 2. MOSTRAR TODO YA ORDENADO CUANDO TERMINE LA INTRO DE LUNAREA (5.2s)
   setTimeout(() => {
-    const shell = document.getElementById('dossierShell');
-    if (shell) shell.classList.add('intro-terminada');
+    document.body.classList.add('intro-terminada');
   }, 5200);
 
   // 3. ARRANCAR MÚSICA AL PRIMER TOQUE RESPETANDO SU VOLUMEN ORIGINAL
@@ -61,7 +63,7 @@
   function activarAudioMovil() {
     blindarBucleAudio();
     const bgAudio = document.getElementById('bgMusicPlayer');
-    if (!bgAudio || audioIniciado || userStoppedAudio) return;
+    if (!bgAudio || audioIniciado || userStoppedAudio || videoPlaying) return;
     bgAudio.muted = false;
     bgAudio.play().then(() => {
       audioIniciado = true;
@@ -73,7 +75,7 @@
     document.addEventListener(evt, activarAudioMovil, { once: true, passive: true });
   });
 
-  // 4. MODO CINE Y PANTALLA COMPLETA PROPIOS EN MÓVIL (CON SALIDA GARANTIZADA AL TOCAR)
+  // 4. MODO CINE Y PANTALLA COMPLETA CON BOTÓN "✕ Salir" SOLO DENTRO DE ESOS MODOS
   function configurarModosVideo() {
     if (document.getElementById('mobileExitFullscreenBtn')) return;
 
@@ -90,17 +92,20 @@
     let hideTimer = null;
 
     function mostrarBotonSalir() {
-      if (!modoActivo) return;
-      exitBtn.style.display = 'block';
+      if (!modoActivo) {
+        exitBtn.classList.remove('visible');
+        return;
+      }
+      exitBtn.classList.add('visible');
       clearTimeout(hideTimer);
       hideTimer = setTimeout(() => {
-        exitBtn.style.display = 'none';
+        exitBtn.classList.remove('visible');
       }, 3500);
     }
 
     function entrarModoExpandidoMovil() {
       modoActivo = true;
-      topSensor.style.display = 'block';
+      topSensor.classList.add('activo');
       const vf = document.querySelector('.video-frame');
       if (vf) vf.classList.add('movil-cine-activo');
       mostrarBotonSalir();
@@ -108,8 +113,8 @@
 
     function salirDeTodo() {
       modoActivo = false;
-      topSensor.style.display = 'none';
-      exitBtn.style.display = 'none';
+      topSensor.classList.remove('activo');
+      exitBtn.classList.remove('visible');
       clearTimeout(hideTimer);
 
       const vf = document.querySelector('.video-frame');
@@ -128,10 +133,10 @@
     topSensor.addEventListener('touchstart', mostrarBotonSalir, { passive: true });
     topSensor.addEventListener('click', mostrarBotonSalir);
 
-    // Interceptar en captura (true) el clic en PANTALLA COMPLETA o MODO CINE para evitar el bloqueo nativo del móvil
+    // Interceptar clic en PANTALLA COMPLETA o MODO CINE para que nunca quede atrapado
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('button');
-      if (!btn) return;
+      if (!btn || btn === exitBtn) return;
       const txt = (btn.innerText || '').toUpperCase();
       if (txt.includes('PANTALLA COMPLETA') || txt.includes('MODO CINE')) {
         e.preventDefault();
@@ -199,3 +204,4 @@
     if (++n > 20) clearInterval(t);
   }, 150);
 })();
+

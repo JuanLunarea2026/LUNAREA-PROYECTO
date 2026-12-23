@@ -36,16 +36,15 @@
     background-position: center !important;
   }
 
-  /* Ocultar contenido desde el milisegundo 0 hasta que acabe la intro de LUNAREA */
-  #dossierShell:not(.intro-terminada) {
+  /* OCULTAR TODO (dossierShell, Contacto, Registro, Audio) HASTA QUE ACABE LA INTRO */
+  body:not(.intro-terminada) > *:not(#bgContainer):not(#bgOverlay):not([id*="intro"]):not([class*="intro"]) {
     opacity: 0 !important;
     visibility: hidden !important;
     pointer-events: none !important;
   }
-  #dossierShell.intro-terminada {
+  body.intro-terminada > *:not(#bgContainer):not(#bgOverlay):not(#mobileTopTouchSensor):not(#mobileExitFullscreenBtn) {
     opacity: 1 !important;
     visibility: visible !important;
-    pointer-events: auto !important;
     transition: opacity 0.6s ease !important;
   }
 
@@ -132,7 +131,7 @@
     margin: 4px 3px !important;
   }
 
-  /* Modo Cine real en móvil */
+  /* Modo Cine y Pantalla Completa en móvil */
   .video-frame.movil-cine-activo {
     position: fixed !important;
     inset: 0 !important;
@@ -144,7 +143,7 @@
     margin: 0 !important;
     padding: 0 !important;
     background: #000000 !important;
-    z-index: 99990 !important;
+    z-index: 2147483640 !important;
     border-radius: 0 !important;
     border: none !important;
   }
@@ -157,38 +156,48 @@
     width: 100vw !important;
     height: 56.25vw !important;
     max-height: 100vh !important;
+    z-index: 2147483641 !important;
   }
 
-  /* Franja táctil superior invisible para detectar toque sobre el vídeo */
+  /* Sensor táctil superior invisible SOLO activo dentro de Modo Cine / Pantalla Completa */
   #mobileTopTouchSensor {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
     width: 100vw !important;
-    height: 55px !important;
-    z-index: 99995 !important;
+    height: 75px !important;
+    z-index: 2147483645 !important;
     background: transparent !important;
-    display: none;
+    display: none !important;
+  }
+  #mobileTopTouchSensor.activo {
+    display: block !important;
   }
 
-  /* Botón elegante de salida SOLO al tocar la pantalla dentro de Pantalla Completa / Modo Cine */
+  /* Botón elegante de salida OCULTO por defecto, SOLO visible al tocar dentro de Modo Cine / Pantalla Completa */
   #mobileExitFullscreenBtn {
     position: fixed !important;
-    top: 12px !important;
-    right: 12px !important;
-    z-index: 999999 !important;
-    background: rgba(12, 12, 16, 0.78) !important;
+    top: 14px !important;
+    right: 14px !important;
+    z-index: 2147483647 !important;
+    background: rgba(15, 15, 20, 0.85) !important;
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
-    color: rgba(255, 255, 255, 0.95) !important;
-    border: 1px solid rgba(255, 255, 255, 0.3) !important;
-    border-radius: 20px !important;
-    padding: 7px 14px !important;
-    font-size: 11px !important;
-    font-weight: 600 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    border-radius: 22px !important;
+    padding: 8px 16px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
     letter-spacing: 0.5px !important;
     font-family: 'Montserrat', sans-serif !important;
-    display: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.8) !important;
+    display: none !important;
+  }
+  #mobileExitFullscreenBtn.visible {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
 
   /* Encabezados y botones de sección */
@@ -278,3 +287,4 @@
     z-index: 990 !important;
   }
 }
+
