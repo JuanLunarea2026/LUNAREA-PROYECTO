@@ -32,7 +32,4 @@
   #investorAudioCtrl { position: fixed !important; bottom: 6px !important; left: 6px !important; transform: scale(0.78) !important; transform-origin: bottom left !important; z-index: 990 !important; }
 }
 @media (max-width: 900px) {
-  #dossierShell button[id*="Contact"], #dossierShell button[id*="contact"], #dossierShell .btn-contact {
-    display: none !important;
-  }
-}
+  
