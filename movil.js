@@ -58,21 +58,14 @@
 
   function ordenarPieMovil() {
     blindarBucleAudio();
-    const shell = document.getElementById("dossierShell") || document.body;
-    let footerBox = document.getElementById("mobileBottomFooter");
-    if (!footerBox) { footerBox = document.createElement("div"); footerBox.id = "mobileBottomFooter"; shell.appendChild(footerBox); }
-    document.querySelectorAll(".video-frame div, .video-slot-fixed div").forEach(el => { if (el.id !== "player" && !el.classList.contains("video-frame") && el.offsetWidth <= 24 && el.offsetHeight <= 24) el.remove(); });
-    document.querySelectorAll("button").forEach(el => { if ((el.innerText || "").trim().toUpperCase() === "CONTACTO" && el.parentElement !== footerBox) footerBox.prepend(el); });
-    document.querySelectorAll("p, footer, span, div").forEach(el => {
-      const txt = (el.innerText || "").trim(); const up = txt.toUpperCase();
-      if (txt.length > 10 && txt.length < 250 && (up.includes("SGAE") || up.includes("CONFIDENCIAL") || up.includes("2026 LUNAREA")) && el.children.length <= 2 && el.parentElement !== footerBox && !el.closest("#zoomModal")) {
-        el.classList.add("legal-compact");
-        footerBox.appendChild(el);
-      }
-    });
+    const shell = document.getElementById("dossierShell");
+    const cBtn = document.getElementById("btnContactFloat");
+    const lBar = document.getElementById("legalFooterBar");
+    if (shell && cBtn && cBtn.parentElement !== shell) shell.appendChild(cBtn);
+    if (shell && lBar && lBar.parentElement !== shell) shell.appendChild(lBar);
   }
   ordenarPieMovil();
   document.addEventListener("DOMContentLoaded", ordenarPieMovil);
   let n = 0;
-  const t = setInterval(() => { ordenarPieMovil(); if (++n > 25) clearInterval(t); }, 150);
+  const t = setInterval(() => { ordenarPieMovil(); if (++n > 20) clearInterval(t); }, 150);
 })();
