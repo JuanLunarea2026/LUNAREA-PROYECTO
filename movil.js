@@ -29,10 +29,14 @@
   document.body.appendChild(exitBtn);
 
   let hideTimer = null;
-  function iluminarBotonSalir() {
+  function mostrarBotonSalir() {
+    if (!document.body.classList.contains("cinema-active") && !document.fullscreenElement && !document.webkitFullscreenElement) {
+      exitBtn.classList.remove("visible");
+      return;
+    }
     exitBtn.classList.add("visible");
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => { exitBtn.classList.remove("visible"); }, 3500);
+    hideTimer = setTimeout(() => { exitBtn.classList.remove("visible"); }, 3000);
   }
 
   function salirDeTodo() {
@@ -50,12 +54,17 @@
     salirDeTodo();
   });
 
-  window.addEventListener("message", (e) => {
-    if (typeof e.data === "string" && e.data.includes("youtube")) iluminarBotonSalir();
-  });
+  ["touchstart", "click"].forEach(ev => document.addEventListener(ev, mostrarBotonSalir, { passive: true }));
+  window.addEventListener("blur", mostrarBotonSalir);
 
-  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) salirDeTodo(); else iluminarBotonSalir(); });
-  document.addEventListener("webkitfullscreenchange", () => { if (!document.webkitFullscreenElement) salirDeTodo(); else iluminarBotonSalir(); });
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement) salirDeTodo();
+    else setTimeout(mostrarBotonSalir, 150);
+  });
+  document.addEventListener("webkitfullscreenchange", () => {
+    if (!document.webkitFullscreenElement) salirDeTodo();
+    else setTimeout(mostrarBotonSalir, 150);
+  });
 
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("button");
@@ -70,7 +79,7 @@
         const req = vf.requestFullscreen || vf.webkitRequestFullscreen;
         if (req) req.call(vf).then(() => {
           if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
-          iluminarBotonSalir();
+          setTimeout(mostrarBotonSalir, 150);
         }).catch(() => {});
       }
     } else if (txt.includes("MODO CINE") || btn.id === "btnCinema") {
@@ -79,7 +88,7 @@
       document.body.classList.add("cinema-active");
       const vf = document.querySelector(".video-frame");
       if (vf) vf.scrollIntoView({ behavior: "smooth", block: "center" });
-      iluminarBotonSalir();
+      mostrarBotonSalir();
     }
   }, true);
 
