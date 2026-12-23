@@ -43,12 +43,24 @@
   exitBtn.addEventListener("click", (e) => {
     e.preventDefault(); e.stopPropagation();
     exitBtn.classList.remove("visible");
-    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", code: "Escape", keyCode: 27, bubbles: true }));
     document.body.classList.remove("cinema-active");
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", code: "Escape", keyCode: 27, bubbles: true }));
   });
 
   topSensor.addEventListener("touchstart", mostrarBotonSalir, { passive: true });
   topSensor.addEventListener("click", mostrarBotonSalir);
+
+  // Interceptar Pantalla Completa en móvil para usar el mismo Modo Cine con salida ✕ Salir
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn || btn === exitBtn) return;
+    const txt = (btn.innerText || "").toUpperCase();
+    if (txt.includes("PANTALLA COMPLETA")) {
+      e.preventDefault(); e.stopPropagation();
+      document.body.classList.add("cinema-active");
+      mostrarBotonSalir();
+    }
+  }, true);
 
   const obs = new MutationObserver(() => {
     if (document.body.classList.contains("cinema-active")) mostrarBotonSalir();
