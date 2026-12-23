@@ -1,5 +1,7 @@
 (function() {
-  // 1. BUCLE INFINITO DE MÚSICA (Móvil y PC) RESPETANDO SIEMPRE STOP Y PLAY DE VIDEO
+  let userStoppedAudio = false;
+
+  // 1. BUCLE INFINITO Y REANUDACIÓN TRAS PAUSAR VIDEO (Móvil y PC)
   function blindarBucleAudio() {
     const bgAudio = document.getElementById('bgMusicPlayer');
     if (!bgAudio || bgAudio.dataset.loopOk) return;
@@ -14,12 +16,37 @@
     });
 
     bgAudio.addEventListener('ended', () => {
-      bgAudio.currentTime = 0.05;
-      bgAudio.play().catch(() => {});
+      if (!userStoppedAudio) {
+        bgAudio.currentTime = 0.05;
+        bgAudio.play().catch(() => {});
+      }
     });
+
+    const toggleBtn = document.getElementById('btnMainAudioToggle');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        setTimeout(() => { userStoppedAudio = bgAudio.paused; }, 120);
+      });
+    }
   }
   blindarBucleAudio();
   document.addEventListener('DOMContentLoaded', blindarBucleAudio);
+
+  // Detectar pausa/fin del reproductor de YouTube para reanudar la música de fondo
+  let ytHooked = false;
+  setInterval(() => {
+    if (!ytHooked && window.player && typeof window.player.addEventListener === 'function') {
+      ytHooked = true;
+      window.player.addEventListener('onStateChange', (event) => {
+        const bgAudio = document.getElementById('bgMusicPlayer');
+        if (!bgAudio) return;
+        // 2 = PAUSED, 0 = ENDED
+        if ((event.data === 2 || event.data === 0) && !userStoppedAudio) {
+          bgAudio.play().catch(() => {});
+        }
+      });
+    }
+  }, 1000);
 
   if (window.innerWidth > 900) return;
 
@@ -34,7 +61,7 @@
   function activarAudioMovil() {
     blindarBucleAudio();
     const bgAudio = document.getElementById('bgMusicPlayer');
-    if (!bgAudio || audioIniciado) return;
+    if (!bgAudio || audioIniciado || userStoppedAudio) return;
     bgAudio.muted = false;
     bgAudio.play().then(() => {
       audioIniciado = true;
@@ -46,7 +73,7 @@
     document.addEventListener(evt, activarAudioMovil, { once: true, passive: true });
   });
 
-  // 4. MODO CINE REAL Y BOTÓN "✕ Salir" EN MODO CINE + PANTALLA COMPLETA
+  // 4. MODO CINE Y PANTALLA COMPLETA PROPIOS EN MÓVIL (CON SALIDA GARANTIZADA AL TOCAR)
   function configurarModosVideo() {
     if (document.getElementById('mobileExitFullscreenBtn')) return;
 
@@ -71,7 +98,7 @@
       }, 3500);
     }
 
-    function activarModoCineMovil() {
+    function entrarModoExpandidoMovil() {
       modoActivo = true;
       topSensor.style.display = 'block';
       const vf = document.querySelector('.video-frame');
@@ -90,12 +117,10 @@
 
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       if (document.webkitFullscreenElement) document.webkitExitFullscreen();
-
-      const origClose = document.querySelector('[id*="closeCinema"], [class*="close-cinema"], .btn-float-menu');
-      if (origClose) origClose.click();
     }
 
     exitBtn.addEventListener('click', (e) => {
+      e.preventDefault();
       e.stopPropagation();
       salirDeTodo();
     });
@@ -103,27 +128,17 @@
     topSensor.addEventListener('touchstart', mostrarBotonSalir, { passive: true });
     topSensor.addEventListener('click', mostrarBotonSalir);
 
+    // Interceptar en captura (true) el clic en PANTALLA COMPLETA o MODO CINE para evitar el bloqueo nativo del móvil
     document.addEventListener('click', (e) => {
-      const txt = (e.target.innerText || '').toUpperCase();
-      if (txt.includes('MODO CINE')) {
-        activarModoCineMovil();
-      } else if (txt.includes('PANTALLA COMPLETA')) {
-        modoActivo = true;
-        topSensor.style.display = 'block';
-        mostrarBotonSalir();
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const txt = (btn.innerText || '').toUpperCase();
+      if (txt.includes('PANTALLA COMPLETA') || txt.includes('MODO CINE')) {
+        e.preventDefault();
+        e.stopPropagation();
+        entrarModoExpandidoMovil();
       }
-    });
-
-    document.addEventListener('fullscreenchange', () => {
-      if (!document.fullscreenElement && !document.querySelector('.movil-cine-activo')) {
-        salirDeTodo();
-      }
-    });
-    document.addEventListener('webkitfullscreenchange', () => {
-      if (!document.webkitFullscreenElement && !document.querySelector('.movil-cine-activo')) {
-        salirDeTodo();
-      }
-    });
+    }, true);
   }
 
   // 5. ORDENAR PIE DE PÁGINA Y ELIMINAR PUNTOS AZULES
