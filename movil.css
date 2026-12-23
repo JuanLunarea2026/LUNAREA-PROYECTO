@@ -58,80 +58,14 @@
   .video-frame:fullscreen iframe, .video-frame:-webkit-full-screen iframe { position: relative !important; inset: auto !important; width: 100% !important; height: 100% !important; display: block !important; opacity: 1 !important; visibility: visible !important; }
 }
 @media (max-width: 900px) {
-  .video-frame:fullscreen #mobileExitFullscreenBtn.visible,
-  .video-frame:-webkit-full-screen #mobileExitFullscreenBtn.visible {
-    display: inline-flex !important;
-    position: fixed !important;
-    top: 14px !important;
-    right: 14px !important;
-    z-index: 2147483647 !important;
-  }
-}
-@media (max-width: 900px) {
-  #btnFloatMenu, .btn-float-menu, #videoOverlayMenu, .video-overlay-menu, .video-frame > button:not(#mobileExitFullscreenBtn) {
+  
+  .video-frame:fullscreen #mobileExitFullscreenBtn:not(.visible),
+  .video-frame:-webkit-full-screen #mobileExitFullscreenBtn:not(.visible) {
     display: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
   }
   .video-frame:fullscreen #mobileExitFullscreenBtn.visible,
   .video-frame:-webkit-full-screen #mobileExitFullscreenBtn.visible {
     display: inline-flex !important;
-    position: absolute !important;
-    top: 16px !important;
-    right: 16px !important;
-    left: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    margin: 0 !important;
-    z-index: 2147483647 !important;
-  }
-}
-@media (max-width: 900px) {
-  #btnFloatMenu, .btn-float-menu, #videoOverlayMenu, .video-overlay-menu,
-  #btnExitCinema, .btn-exit-cinema, [id*="ExitCinema"], [id*="exitCinema"],
-  .video-frame > button:not(#mobileExitFullscreenBtn) {
-    display: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-  .video-frame:fullscreen #mobileExitFullscreenBtn.visible,
-  .video-frame:-webkit-full-screen #mobileExitFullscreenBtn.visible {
-    display: inline-flex !important;
-    position: absolute !important;
-    top: 16px !important;
-    right: 16px !important;
-    left: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    margin: 0 !important;
-    z-index: 2147483647 !important;
-  }
-}
-@media (max-width: 900px) {
-  .video-frame > *:not(iframe):not(#player):not(#mobileExitFullscreenBtn) {
-    display: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-  #mobileExitFullscreenBtn,
-  .video-frame:fullscreen #mobileExitFullscreenBtn,
-  .video-frame:-webkit-full-screen #mobileExitFullscreenBtn {
-    position: fixed !important;
-    top: 16px !important;
-    right: 16px !important;
-    left: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    margin: 0 !important;
-    z-index: 2147483647 !important;
-  }
-}
-@media (max-width: 900px) {
-  .video-frame:fullscreen #mobileExitFullscreenBtn,
-  .video-frame:-webkit-full-screen #mobileExitFullscreenBtn {
     position: absolute !important;
     top: 18px !important;
     right: 18px !important;

@@ -137,3 +137,16 @@
     });
   }, 200);
 })();
+(function() {
+  if (window.innerWidth > 900) return;
+  function limpiarAlSalirFullscreen() {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      document.body.classList.remove("cinema-active", "fullscreen-movil");
+      const btn = document.getElementById("mobileExitFullscreenBtn");
+      if (btn) { btn.classList.remove("visible"); document.body.appendChild(btn); }
+      if (screen.orientation && screen.orientation.unlock) try { screen.orientation.unlock(); } catch(e) {}
+    }
+  }
+  document.addEventListener("fullscreenchange", limpiarAlSalirFullscreen);
+  document.addEventListener("webkitfullscreenchange", limpiarAlSalirFullscreen);
+})();
