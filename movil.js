@@ -127,3 +127,15 @@
   document.addEventListener("DOMContentLoaded", limpiarYOrdenar);
   setInterval(limpiarYOrdenar, 300);
 })();
+(function() {
+  if (window.innerWidth > 900) return;
+  window.addEventListener("message", (e) => {
+    if (typeof e.data === "string" && e.data.includes("youtube")) {
+      const btn = document.getElementById("mobileExitFullscreenBtn");
+      if (btn) {
+        btn.classList.add("visible");
+        setTimeout(() => btn.classList.remove("visible"), 3500);
+      }
+    }
+  });
+})();

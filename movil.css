@@ -37,3 +37,24 @@
   .video-frame:fullscreen #mobileTouchWakeLayer.active,
   .video-frame:-webkit-full-screen #mobileTouchWakeLayer.active { display: block !important; }
 }
+@media (max-width: 900px) {
+  #mobileTouchWakeLayer { display: none !important; }
+  body.cinema-active #mobileExitFullscreenBtn,
+  .video-frame:fullscreen #mobileExitFullscreenBtn,
+  .video-frame:-webkit-full-screen #mobileExitFullscreenBtn {
+    display: inline-flex !important;
+    position: fixed !important;
+    top: 16px !important;
+    left: 16px !important;
+    right: auto !important;
+    bottom: auto !important;
+    opacity: 0.38 !important;
+    transition: opacity 0.25s ease !important;
+    z-index: 2147483647 !important;
+  }
+  body.cinema-active #mobileExitFullscreenBtn.visible,
+  .video-frame:fullscreen #mobileExitFullscreenBtn.visible,
+  .video-frame:-webkit-full-screen #mobileExitFullscreenBtn.visible {
+    opacity: 0.95 !important;
+  }
+}
