@@ -32,7 +32,7 @@
   #investorAudioCtrl { position: fixed !important; bottom: 6px !important; left: 6px !important; transform: scale(0.78) !important; transform-origin: bottom left !important; z-index: 990 !important; }
 }
 @media (max-width: 900px) {
-  #mobileTouchWakeLayer { display: none !important; position: fixed !important; inset: 0 !important; z-index: 2147483640 !important; background: transparent !important; }
+  #mobileTouchWakeLayer { display: none !important; position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; z-index: 2147483646 !important; background: rgba(0, 0, 0, 0.01) !important; }
   body.cinema-active #mobileTouchWakeLayer.active,
   .video-frame:fullscreen #mobileTouchWakeLayer.active,
   .video-frame:-webkit-full-screen #mobileTouchWakeLayer.active { display: block !important; }
