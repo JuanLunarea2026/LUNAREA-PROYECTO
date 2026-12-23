@@ -111,3 +111,16 @@
     });
   }, 300);
 })();
+(function() {
+  if (window.innerWidth > 900) return;
+  setInterval(() => {
+    const vf = document.querySelector(".video-frame");
+    if (vf) {
+      Array.from(vf.children).forEach(el => {
+        if (el.tagName !== "IFRAME" && el.id !== "player" && el.id !== "mobileExitFullscreenBtn") {
+          el.remove();
+        }
+      });
+    }
+  }, 250);
+})();

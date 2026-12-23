@@ -109,3 +109,23 @@
     z-index: 2147483647 !important;
   }
 }
+@media (max-width: 900px) {
+  .video-frame > *:not(iframe):not(#player):not(#mobileExitFullscreenBtn) {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  #mobileExitFullscreenBtn,
+  .video-frame:fullscreen #mobileExitFullscreenBtn,
+  .video-frame:-webkit-full-screen #mobileExitFullscreenBtn {
+    position: fixed !important;
+    top: 16px !important;
+    right: 16px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    z-index: 2147483647 !important;
+  }
+}
