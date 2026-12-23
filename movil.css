@@ -14,7 +14,7 @@
   .video-slot-fixed, .video-frame { position: relative !important; width: 100% !important; max-width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; margin: 8px 0 !important; padding: 0 !important; }
   .video-frame iframe, .video-frame video, #player { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
   body.cinema-active::before { content: ""; position: fixed !important; inset: 0 !important; background: rgba(0, 0, 0, 0.96) !important; z-index: 9990 !important; }
-  body.cinema-active .video-slot-fixed, body.cinema-active .video-frame { z-index: 9995 !important; position: relative !important; box-shadow: 0 0 40px rgba(0,0,0,1) !important; }
+  body.cinema-active #dossierShell, body.cinema-active .video-slot-fixed, body.cinema-active .video-frame { z-index: 9995 !important; position: relative !important; box-shadow: 0 0 40px rgba(0,0,0,1) !important; }
   #mobileTopTouchSensor { position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 80px !important; z-index: 9998 !important; background: transparent !important; display: none !important; }
   body.cinema-active #mobileTopTouchSensor { display: block !important; }
   #mobileExitFullscreenBtn { position: fixed !important; top: 14px !important; right: 14px !important; z-index: 9999 !important; background: rgba(20,20,26,0.92) !important; color: #fff !important; border: 1px solid rgba(255,255,255,0.45) !important; border-radius: 22px !important; padding: 8px 16px !important; font-size: 12px !important; font-weight: 700 !important; display: none !important; }
