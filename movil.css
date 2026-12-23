@@ -6,7 +6,7 @@
     overflow-y: auto !important;
     overflow-x: hidden !important;
     display: block !important;
-    padding: 8px 6px 65px 6px !important;
+    padding: 8px 6px 24px 6px !important;
     width: 100% !important;
   }
 
@@ -54,9 +54,11 @@
     transform: none !important;
   }
 
-  /* Ocultar el menú de capítulos flotante encima del video */
-  #videoOverlayMenu, .video-overlay-menu.oculto, .hidden-view {
+  /* Ocultar los círculos azules y el botón Capítulos de las esquinas del video */
+  #btnFloatMenu, .btn-float-menu, #videoOverlayMenu, .video-overlay-menu {
     display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
 
   /* Títulos y subtítulos compactos */
@@ -110,15 +112,6 @@
     margin: 0 !important;
   }
 
-  /* Botones secundarios (Contacto, Modo Cine, Pantalla Completa) */
-  #dossierShell button:not(.v-btn):not(.a-btn):not(.f-btn):not(.gv-btn) {
-    width: auto !important;
-    display: inline-block !important;
-    font-size: 10px !important;
-    padding: 7px 12px !important;
-    margin: 4px 3px !important;
-  }
-
   /* Visor de galería (Vestuario, Escenografía, Económico) y zoom directo con dedos */
   .gallery-viewer.open {
     position: fixed !important;
@@ -128,7 +121,7 @@
     z-index: 9998 !important;
     margin: 0 !important;
     padding: 14px 10px !important;
-    background: rgba(9, 9, 11, 0.96) !important;
+    background: rgba(9, 9, 11, 0.97) !important;
     overflow: auto !important;
     display: flex !important;
     flex-direction: column !important;
@@ -136,7 +129,7 @@
   }
   .gallery-viewer img, #zoomModal img {
     max-width: 100% !important;
-    max-height: 75vh !important;
+    max-height: 78vh !important;
     object-fit: contain !important;
     touch-action: pan-x pan-y pinch-zoom !important;
   }
@@ -148,33 +141,41 @@
     width: 100vw !important;
     height: 100vh !important;
     z-index: 9999 !important;
-    background: rgba(0, 0, 0, 0.96) !important;
+    background: rgba(0, 0, 0, 0.97) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     padding: 12px !important;
   }
 
-  /* Pie de página legal en 2 líneas limpias sin saltos forzados */
-  footer, #dossierShell footer, #dossierShell p:last-of-type {
+  /* Pie inferior ordenado (Contacto + Textos legales en 2 líneas) */
+  #mobileBottomFooter {
+    position: relative !important;
     width: 100% !important;
-    max-width: 100% !important;
-    padding: 8px 4px !important;
-    margin: 10px 0 0 0 !important;
-    font-size: 9px !important;
-    line-height: 1.4 !important;
+    margin-top: 18px !important;
+    padding: 10px 4px 45px 4px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
     text-align: center !important;
   }
-  footer br, #dossierShell p:last-of-type br {
+  #mobileBottomFooter .legal-compact {
+    font-size: 9px !important;
+    line-height: 1.35 !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+    max-width: 100% !important;
+  }
+  #mobileBottomFooter .legal-compact br {
     display: none !important;
   }
 
-  /* Reproductor de audio abajo discreto */
-  #investorAudioCtrl {
+  /* Reproductor de audio abajo discreto sin tapar texto */
+  #investorAudioCtrl, #mainAudioPill {
     position: fixed !important;
     bottom: 6px !important;
     left: 6px !important;
-    transform: scale(0.8) !important;
+    transform: scale(0.78) !important;
     transform-origin: bottom left !important;
     z-index: 990 !important;
   }
