@@ -20,7 +20,6 @@
     width: 100% !important;
   }
 
-  /* Fondo adaptado a toda la pantalla */
   #bgContainer, #bgOverlay {
     position: fixed !important;
     inset: 0 !important;
@@ -36,19 +35,22 @@
     background-position: center !important;
   }
 
-  /* OCULTAR TODO (dossierShell, Contacto, Registro, Audio) HASTA QUE ACABE LA INTRO */
-  body:not(.intro-terminada) > *:not(#bgContainer):not(#bgOverlay):not([id*="intro"]):not([class*="intro"]) {
+  body:not(.intro-terminada) > #dossierShell,
+  body:not(.intro-terminada) > button,
+  body:not(.intro-terminada) > footer,
+  body:not(.intro-terminada) > div:not(#bgContainer):not(#bgOverlay):not([id*="intro"]):not([class*="intro"]) {
     opacity: 0 !important;
     visibility: hidden !important;
     pointer-events: none !important;
   }
-  body.intro-terminada > #dossierShell, body.intro-terminada > #investorAudioCtrl, body.intro-terminada > #mainAudioPill {
+
+  body.intro-terminada > #dossierShell {
     opacity: 1 !important;
     visibility: visible !important;
-    transition: opacity 0.6s ease !important;
+    pointer-events: auto !important;
+    transition: opacity 0.5s ease !important;
   }
 
-  /* Contenedor principal */
   #dossierShell, .dossier-shell {
     position: relative !important;
     top: auto !important;
@@ -61,9 +63,19 @@
     height: auto !important;
     margin: 0 !important;
     padding: 10px 8px !important;
+    z-index: 10 !important;
   }
 
-  /* Eliminar puntos azules de esquina y controles flotantes del video */
+  body.intro-terminada .btn-grid,
+  body.intro-terminada button.v-btn,
+  body.intro-terminada button.a-btn,
+  body.intro-terminada button.f-btn,
+  body.intro-terminada #dossierShell button {
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 50 !important;
+  }
+
   .video-frame > div:not(#player):not(.video-overlay-menu),
   .video-slot-fixed > div:not(.video-frame),
   .video-frame span,
@@ -75,7 +87,6 @@
     pointer-events: none !important;
   }
 
-  /* Mantener visible solo el botón circular de audio */
   #btnMainAudioToggle, #investorAudioCtrl * {
     display: inline-flex !important;
     opacity: 1 !important;
@@ -83,7 +94,6 @@
     pointer-events: auto !important;
   }
 
-  /* Títulos y subtítulos compactos */
   .header-area {
     margin-bottom: 8px !important;
     padding: 0 2px !important;
@@ -98,7 +108,6 @@
     line-height: 1.3 !important;
   }
 
-  /* Vídeo al 100% de ancho */
   .video-slot-fixed, .video-frame {
     position: relative !important;
     width: 100% !important;
@@ -118,7 +127,6 @@
     opacity: 1 !important;
   }
 
-  /* Botones de Modo Cine y Pantalla Completa compactos */
   #dossierShell button:not(.v-btn):not(.a-btn):not(.f-btn):not(.gv-btn):not(#btnMainAudioToggle) {
     font-size: 10px !important;
     padding: 6px 10px !important;
@@ -131,76 +139,6 @@
     margin: 4px 3px !important;
   }
 
-  /* Modo Cine y Pantalla Completa en móvil */
-  .video-frame.movil-cine-activo {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    max-width: 100vw !important;
-    max-height: 100vh !important;
-    aspect-ratio: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #000000 !important;
-    z-index: 2147483640 !important;
-    border-radius: 0 !important;
-    border: none !important;
-  }
-  .video-frame.movil-cine-activo iframe,
-  .video-frame.movil-cine-activo #player {
-    position: absolute !important;
-    top: 50% !important;
-    left: 0 !important;
-    transform: translateY(-50%) !important;
-    width: 100vw !important;
-    height: 56.25vw !important;
-    max-height: 100vh !important;
-    z-index: 2147483641 !important;
-  }
-
-  /* Sensor táctil superior invisible SOLO activo dentro de Modo Cine / Pantalla Completa */
-  #mobileTopTouchSensor {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100vw !important;
-    height: 75px !important;
-    z-index: 2147483645 !important;
-    background: transparent !important;
-    display: none !important;
-  }
-  #mobileTopTouchSensor.activo {
-    display: block !important;
-  }
-
-  /* Botón elegante de salida OCULTO por defecto, SOLO visible al tocar dentro de Modo Cine / Pantalla Completa */
-  #mobileExitFullscreenBtn {
-    position: fixed !important;
-    top: 14px !important;
-    right: 14px !important;
-    z-index: 2147483647 !important;
-    background: rgba(15, 15, 20, 0.85) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-    color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.4) !important;
-    border-radius: 22px !important;
-    padding: 8px 16px !important;
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.5px !important;
-    font-family: 'Montserrat', sans-serif !important;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.8) !important;
-    display: none !important;
-  }
-  #mobileExitFullscreenBtn.visible {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-
-  /* Encabezados y botones de sección */
   .section-heading {
     font-size: 13px !important;
     margin: 14px 0 8px 0 !important;
@@ -219,7 +157,6 @@
     margin: 0 !important;
   }
 
-  /* Visor de galería y zoom directo con dedos */
   .gallery-viewer.open {
     position: fixed !important;
     inset: 0 !important;
@@ -241,7 +178,6 @@
     touch-action: pan-x pan-y pinch-zoom !important;
   }
 
-  /* Modal a pantalla completa (Contacto y Ampliar) */
   #zoomModal[style*="flex"], #zoomModal[style*="block"] {
     position: fixed !important;
     inset: 0 !important;
@@ -255,29 +191,28 @@
     padding: 12px !important;
   }
 
-  /* Pie inferior ordenado (Contacto + Textos legales en 2 líneas) */
   #mobileBottomFooter {
-    position: relative !important;
+    position: static !important;
     width: 100% !important;
-    margin-top: 18px !important;
-    padding: 10px 4px 45px 4px !important;
+    margin-top: 22px !important;
+    padding: 10px 4px 50px 4px !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     gap: 8px !important;
     text-align: center !important;
   }
-  #mobileBottomFooter .legal-compact {
+  .legal-compact {
+    position: static !important;
     font-size: 9px !important;
     line-height: 1.35 !important;
     color: rgba(255, 255, 255, 0.72) !important;
     max-width: 100% !important;
   }
-  #mobileBottomFooter .legal-compact br {
+  .legal-compact br {
     display: none !important;
   }
 
-  /* Reproductor de audio abajo discreto */
   #investorAudioCtrl, #mainAudioPill {
     position: fixed !important;
     bottom: 6px !important;
@@ -287,4 +222,3 @@
     z-index: 990 !important;
   }
 }
-
