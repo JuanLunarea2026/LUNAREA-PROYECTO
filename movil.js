@@ -33,7 +33,6 @@
   blindarBucleAudio();
   document.addEventListener('DOMContentLoaded', blindarBucleAudio);
 
-  // Escuchar mensajes directos del iframe de YouTube (Play = 1, Pausa = 2, Fin = 0)
   window.addEventListener('message', (e) => {
     if (!e.data) return;
     try {
@@ -133,7 +132,6 @@
     topSensor.addEventListener('touchstart', mostrarBotonSalir, { passive: true });
     topSensor.addEventListener('click', mostrarBotonSalir);
 
-    // Interceptar clic en PANTALLA COMPLETA o MODO CINE para que nunca quede atrapado
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('button');
       if (!btn || btn === exitBtn) return;
@@ -146,7 +144,7 @@
     }, true);
   }
 
-  // 5. ORDENAR PIE DE PÁGINA Y ELIMINAR PUNTOS AZULES
+  // 5. ORDENAR PIE DE PÁGINA (SOLO EL BOTÓN DE CONTACTO Y LOS TEXTOS LEGALES)
   function ordenarPieMovil() {
     blindarBucleAudio();
     configurarModosVideo();
@@ -164,9 +162,10 @@
       }
     });
 
-    document.querySelectorAll('button, a, div').forEach(el => {
+    // SOLO el botón exacto de CONTACTO (nunca un div ni modal)
+    document.querySelectorAll('button').forEach(el => {
       const txt = (el.innerText || '').trim().toUpperCase();
-      if (txt === 'CONTACTO' && el.children.length === 0 && el.parentElement !== footerBox) {
+      if (txt === 'CONTACTO' && el.parentElement !== footerBox) {
         el.style.setProperty('position', 'relative', 'important');
         el.style.setProperty('top', 'auto', 'important');
         el.style.setProperty('left', 'auto', 'important');
@@ -178,9 +177,11 @@
       }
     });
 
-    document.querySelectorAll('div, p, footer, span').forEach(el => {
-      const txt = (el.innerText || '').toUpperCase();
-      if ((txt.includes('SGAE') || txt.includes('CONFIDENCIAL') || txt.includes('2026 LUNAREA')) && el.children.length <= 2 && el.parentElement !== footerBox) {
+    // SOLO los textos cortos del pie legal (menos de 250 caracteres)
+    document.querySelectorAll('p, footer, span, div').forEach(el => {
+      const txt = (el.innerText || '').trim();
+      const up = txt.toUpperCase();
+      if (txt.length > 10 && txt.length < 250 && (up.includes('SGAE') || up.includes('CONFIDENCIAL') || up.includes('2026 LUNAREA')) && el.children.length <= 2 && el.parentElement !== footerBox && !el.closest('#zoomModal')) {
         el.style.setProperty('position', 'relative', 'important');
         el.style.setProperty('top', 'auto', 'important');
         el.style.setProperty('left', 'auto', 'important');
@@ -204,4 +205,3 @@
     if (++n > 20) clearInterval(t);
   }, 150);
 })();
-
