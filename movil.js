@@ -124,3 +124,16 @@
     }
   }, 250);
 })();
+(function() {
+  if (window.innerWidth > 900) return;
+  setInterval(() => {
+    document.querySelectorAll("button, div, span").forEach(el => {
+      if (el.id !== "mobileExitFullscreenBtn" && !el.closest("#zoomModal") && !el.closest(".gallery-viewer") && el.children.length === 0) {
+        const t = (el.innerText || "").trim().toUpperCase();
+        if (t === "✕ CERRAR" || t === "X CERRAR" || t === "CERRAR") {
+          el.style.setProperty("display", "none", "important");
+        }
+      }
+    });
+  }, 200);
+})();

@@ -129,3 +129,16 @@
     z-index: 2147483647 !important;
   }
 }
+@media (max-width: 900px) {
+  .video-frame:fullscreen #mobileExitFullscreenBtn,
+  .video-frame:-webkit-full-screen #mobileExitFullscreenBtn {
+    position: absolute !important;
+    top: 18px !important;
+    right: 18px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    z-index: 2147483647 !important;
+  }
+}
