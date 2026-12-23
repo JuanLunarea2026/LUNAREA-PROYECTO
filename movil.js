@@ -26,7 +26,7 @@
   const exitBtn = document.createElement("button");
   exitBtn.id = "mobileExitFullscreenBtn";
   exitBtn.innerText = "✕ Salir";
-  document.body.appendChild(exitBtn);
+  
 
   let hideTimer = null;
   function mostrarBotonSalir() {
@@ -41,11 +41,11 @@
 
   function salirDeTodo() {
     exitBtn.classList.remove("visible");
-    document.body.classList.remove("cinema-active");
+    document.body.classList.remove("cinema-active", "fullscreen-horizontal");
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
     if (screen.orientation && screen.orientation.unlock) try { screen.orientation.unlock(); } catch(err) {}
-    document.body.appendChild(exitBtn);
+    
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", code: "Escape", keyCode: 27, bubbles: true }));
   }
 
@@ -72,19 +72,19 @@
     const txt = (btn.innerText || "").toUpperCase();
     if (txt.includes("PANTALLA COMPLETA")) {
       e.preventDefault(); e.stopPropagation();
-      document.body.classList.remove("cinema-active");
-      const vf = document.querySelector(".video-frame");
-      if (vf) {
-        vf.appendChild(exitBtn);
-        const req = vf.requestFullscreen || vf.webkitRequestFullscreen;
-        if (req) req.call(vf).then(() => {
+      document.body.classList.remove("cinema-active", "fullscreen-horizontal");
+      const root = document.documentElement;
+      if (root) {
+        document.body.classList.add("fullscreen-horizontal");
+        const req = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (req) req.call(root).then(() => {
           if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
           setTimeout(mostrarBotonSalir, 150);
         }).catch(() => {});
       }
     } else if (txt.includes("MODO CINE") || btn.id === "btnCinema") {
       e.preventDefault(); e.stopPropagation();
-      document.body.appendChild(exitBtn);
+      
       document.body.classList.add("cinema-active");
       const vf = document.querySelector(".video-frame");
       if (vf) vf.scrollIntoView({ behavior: "smooth", block: "center" });
