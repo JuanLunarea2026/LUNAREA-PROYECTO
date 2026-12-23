@@ -82,3 +82,15 @@
   let n = 0;
   const t = setInterval(() => { ordenarPieMovil(); if (++n > 20) clearInterval(t); }, 150);
 })();
+(function() {
+  if (window.innerWidth > 900) return;
+  const fixYT = setInterval(() => {
+    const ifr = document.querySelector(".video-frame iframe");
+    if (ifr) {
+      clearInterval(fixYT);
+      ifr.setAttribute("allowfullscreen", "true");
+      ifr.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
+      if (ifr.src) ifr.src = ifr.src;
+    }
+  }, 300);
+})();
