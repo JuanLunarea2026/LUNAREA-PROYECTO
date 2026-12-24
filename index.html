@@ -744,7 +744,7 @@ button.a-btn {
       if (actx.state === "suspended") actx.resume();
       srcNode = actx.createBufferSource();
       srcNode.buffer = audioBuf;
-      srcNode.loop = true;
+      srcNode.loop = false;
       gainNode = actx.createGain();
       gainNode.gain.value = 0.45;
       srcNode.connect(gainNode);
