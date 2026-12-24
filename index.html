@@ -548,8 +548,8 @@ button.a-btn {
     body.cinema-active #blockVideo { width: 100%; max-width: 1280px; margin: 0 auto; }
     body.cinema-active .video-frame { width: 100% !important; max-width: 1280px; margin: 0 auto; }
 
-#introLogoOverlay { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; background: #000; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 1.5s ease, visibility 0s linear 1.5s; }
-#introLogoOverlay.active { opacity: 1; visibility: visible; transition: opacity 0.4s ease, visibility 0s linear 0s; }
+#introLogoOverlay { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; background: #000; pointer-events: none; opacity: 1; visibility: visible; transition: opacity 1.5s ease; }
+#introLogoOverlay.fade-out { opacity: 0; pointer-events: none; }
 #introLogoOverlay.active { opacity: 1; visibility: visible; transition: opacity 0.4s ease, visibility 0s linear 0s; }
 #introLogoVid { width: 100vw; height: 100vh; object-fit: cover; width: 100vw; height: 100vh; object-fit: cover; pointer-events: none; pointer-events: none; }
 
@@ -984,9 +984,8 @@ function closeZoom() { zPanX = 0; zPanY = 0; zDragging = false; document.getElem
   const ov = document.getElementById('introLogoOverlay');
   const vid = document.getElementById('introLogoVid');
   if (ov && vid) {
-    ov.classList.add('active');
     const closeIntro = () => {
-      ov.classList.remove('active');
+      ov.classList.add('fade-out');
       setTimeout(() => { try { vid.pause(); ov.remove(); } catch(e) {} }, 1550);
     };
     vid.addEventListener('ended', closeIntro, { once: true });
