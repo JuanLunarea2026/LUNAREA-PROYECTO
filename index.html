@@ -1039,7 +1039,6 @@ function closeZoom() { zPanX = 0; zPanY = 0; zDragging = false; document.getElem
           };
           requestAnimationFrame(loop);
         });
-      }
       if (BG_BEHAVIOR !== 'rotate') initExportedVideos(STATE.bgLayers, 'bgContainer');
       initExportedVideos(STATE.artBgLayers || [], 'artBgContainer');
       initExportedVideos(STATE.finBgLayers || [], 'finBgContainer');
