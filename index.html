@@ -665,6 +665,14 @@ button.a-btn {
 
 <style id="introPortraitFix">
 @media (orientation: portrait), (max-width: 900px) {
+  #bgContainer, #bgContainer .bg-layer {
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-size: cover !important;
+    background-position: 50% 50% !important;
+    background-repeat: no-repeat !important;
+  }
   #introLogoOverlay.playing {
     background: #000 !important;
   }
