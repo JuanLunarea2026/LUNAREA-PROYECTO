@@ -662,6 +662,26 @@ button.a-btn {
 <style id="killAllHandles">.corner-handle, .handle-bl, .handle-br, .handle-tl, .handle-tr, #boxHandleTL, #vidHandleTL, #boxHandleTR, #vidHandleTR, #boxHandleBL, #vidHandleBL, #boxHandleBR, #vidHandleBR { display: none !important; visibility: hidden !important; opacity: 0 !important; width: 0 !important; height: 0 !important; pointer-events: none !important; }</style>
 
 <style id="killVh4">.vh4, #vhTL, #vhTR, #vhBL, #vhBR, [id^="vh"], [id^="bh"] { display: none !important; visibility: hidden !important; opacity: 0 !important; width: 0 !important; height: 0 !important; pointer-events: none !important; }</style>
+
+<style id="introPortraitFix">
+@media (orientation: portrait), (max-width: 900px) {
+  #introLogoOverlay.playing {
+    background: #000 !important;
+  }
+  #introLogoVid {
+    width: 100vw !important;
+    height: auto !important;
+    max-height: 100vh !important;
+    object-fit: contain !important;
+  }
+  #introEnterBtn {
+    padding: 14px 32px !important;
+    font-size: 16px !important;
+    letter-spacing: 0.22em !important;
+    max-width: 88vw !important;
+  }
+}
+</style>
 </head>
 <body>
 
