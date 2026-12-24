@@ -33,3 +33,5 @@
 }
 @media (max-width: 900px) {
   
+/* HIDE_ALL_HANDLES */
+#boxHandleTL, #vidHandleTL, #boxHandleTR, #vidHandleTR, #boxHandleBL, #vidHandleBL, #boxHandleBR, #vidHandleBR { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
