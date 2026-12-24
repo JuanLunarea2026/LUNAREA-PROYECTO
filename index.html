@@ -668,18 +668,13 @@ button.a-btn {
   var aud = document.getElementById("introLogoAud");
   var btn = document.getElementById("introEnterBtn");
   if (!ov || !vid || !btn) return;
-  if (aud) { aud.load(); }
-  vid.load();
   var closed = false;
   function startPageMusic() {
     try {
       var bg = document.getElementById("bgMusicPlayer2");
-      if (bg && bg.paused) {
-        if (typeof toggleGalleryAudio === "function") {
-          toggleGalleryAudio();
-        } else {
-          bg.play().catch(function(){});
-        }
+      var toggleBtn = document.getElementById("btnAudioToggle");
+      if (bg && bg.paused && toggleBtn) {
+        toggleBtn.click();
       }
     } catch(e) {}
   }
@@ -700,19 +695,13 @@ button.a-btn {
     btn.style.display = "none";
     ov.classList.add("playing");
     vid.currentTime = 0;
+    vid.play().catch(function(){ closeIntro(); });
     if (aud) {
       aud.currentTime = 0;
-      aud.volume = 0.35;
-      aud.play().then(function(){ aud.pause(); aud.currentTime = 0; }).catch(function(){});
+      aud.volume = 0.45;
+      aud.loop = true;
+      aud.play().catch(function(){});
     }
-    vid.onplaying = function() {
-      if (aud && aud.paused) {
-        aud.currentTime = 0;
-        aud.volume = 0.35;
-        aud.play().catch(function(){});
-      }
-    };
-    vid.play().catch(function(){ closeIntro(); });
     vid.onended = closeIntro;
     vid.onerror = closeIntro;
     setTimeout(closeIntro, 12000);
