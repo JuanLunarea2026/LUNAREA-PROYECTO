@@ -979,13 +979,21 @@ function closeZoom() { zPanX = 0; zPanY = 0; zDragging = false; document.getElem
       if (BG_BEHAVIOR !== 'rotate') initExportedVideos(STATE.bgLayers, 'bgContainer');
       initExportedVideos(STATE.artBgLayers || [], 'artBgContainer');
       initExportedVideos(STATE.finBgLayers || [], 'finBgContainer');
-const ov = document.getElementById('introLogoOverlay'), vid = document.getElementById('introLogoVid');
-if (ov && vid) {
-  ov.classList.add('active');
-  const closeIntro = () => { ov.classList.remove('active'); setTimeout(() => { vid.pause(); ov.remove(); }, 850); };
-  vid.addEventListener('ended', closeIntro, { once: true });
-  vid.play().catch(() => closeIntro());
-  setTimeout(closeIntro, 12000);
+{
+  const ov = document.getElementById('introLogoOverlay');
+  const vid = document.getElementById('introLogoVid');
+  if (ov && vid) {
+    ov.classList.add('active');
+    const closeIntro = () => {
+      ov.classList.remove('active');
+      setTimeout(() => { try { vid.pause(); ov.remove(); } catch(e) {} }, 850);
+    };
+    vid.addEventListener('ended', closeIntro, { once: true });
+    vid.addEventListener('error', closeIntro, { once: true });
+    const p = vid.play();
+    if (p && typeof p.catch === 'function') p.catch(() => closeIntro());
+    setTimeout(closeIntro, 11000);
+  }
 }
 }
 
