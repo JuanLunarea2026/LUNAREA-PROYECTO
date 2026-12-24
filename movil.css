@@ -35,3 +35,5 @@
   
 /* HIDE_ALL_HANDLES */
 #boxHandleTL, #vidHandleTL, #boxHandleTR, #vidHandleTR, #boxHandleBL, #vidHandleBL, #boxHandleBR, #vidHandleBR { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+
+.corner-handle, .handle-bl, .handle-br, .handle-tl, .handle-tr, #boxHandleTL, #vidHandleTL, #boxHandleTR, #vidHandleTR, #boxHandleBL, #vidHandleBL, #boxHandleBR, #vidHandleBR { display: none !important; visibility: hidden !important; opacity: 0 !important; width: 0 !important; height: 0 !important; pointer-events: none !important; }
