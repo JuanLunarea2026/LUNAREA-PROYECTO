@@ -669,36 +669,57 @@ button.a-btn {
   var btn = document.getElementById("introEnterBtn");
   if (!ov || !vid || !btn) return;
   var closed = false;
-  function startPageMusic() {
-    try {
-      var bg = document.getElementById("bgMusicPlayer2");
-      var toggleBtn = document.getElementById("btnAudioToggle");
-      if (bg && bg.paused && toggleBtn) {
-        toggleBtn.click();
-      }
-    } catch(e) {}
+  var guard = null;
+
+  function lockPageAudio() {
+    var bg = document.getElementById("bgMusicPlayer2");
+    if (bg) {
+      bg.muted = true;
+      if (!bg.paused) bg.pause();
+    }
   }
+
+  function unlockAndPlayPageAudio() {
+    if (guard) { clearInterval(guard); guard = null; }
+    var bg = document.getElementById("bgMusicPlayer2");
+    var toggleBtn = document.getElementById("btnAudioToggle");
+    if (bg) {
+      bg.muted = false;
+      if (bg.paused) {
+        if (toggleBtn) toggleBtn.click();
+        else bg.play().catch(function(){});
+      }
+    }
+  }
+
   function closeIntro() {
     if (closed) return;
     closed = true;
     ov.classList.add("fade-out");
-    startPageMusic();
     if (aud) {
       var t = setInterval(function(){
-        if (aud.volume > 0.03) aud.volume = Math.max(0, aud.volume - 0.03);
+        if (aud.volume > 0.04) aud.volume = Math.max(0, aud.volume - 0.04);
         else { aud.pause(); clearInterval(t); }
-      }, 70);
+      }, 60);
     }
-    setTimeout(function(){ try { vid.pause(); ov.remove(); } catch(e){} }, 1550);
+    setTimeout(function(){
+      try { vid.pause(); ov.remove(); } catch(e){}
+      unlockAndPlayPageAudio();
+    }, 900);
   }
-  btn.onclick = function() {
+
+  btn.onclick = function(e) {
+    if (e) { e.stopPropagation(); e.preventDefault(); }
     btn.style.display = "none";
     ov.classList.add("playing");
+    lockPageAudio();
+    guard = setInterval(lockPageAudio, 100);
     vid.currentTime = 0;
     vid.play().catch(function(){ closeIntro(); });
     if (aud) {
       aud.currentTime = 0;
-      aud.volume = 0.65;
+      aud.muted = false;
+      aud.volume = 0.60;
       aud.loop = true;
       aud.play().catch(function(){});
     }
