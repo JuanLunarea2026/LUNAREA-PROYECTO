@@ -780,9 +780,9 @@ button.a-btn {
     ov.classList.add("playing");
     lockPageAudio();
     guard = setInterval(lockPageAudio, 80);
-    vid.currentTime = 0;
+    vid.muted = false; vid.volume = 1; vid.currentTime = 0;
     vid.play().catch(function(){ closeIntro(); });
-    if (actx && audioBuf) {
+    if (false && actx && audioBuf) {
       if (actx.state === "suspended") actx.resume();
       srcNode = actx.createBufferSource();
       srcNode.buffer = audioBuf;
