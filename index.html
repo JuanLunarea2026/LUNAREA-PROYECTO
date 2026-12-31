@@ -1274,14 +1274,19 @@ function closeZoom() { zPanX = 0; zPanY = 0; zDragging = false; document.getElem
     display: inline-block;
     max-width: 100%;
     max-height: 100%;
-    line-height: 0;
+  }
+  .lunarea-qr-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
   }
   .lunarea-qr-btn {
     position: absolute;
-    top: 77.2%;
+    top: 76.8%;
     transform: translateX(-50%);
-    width: 11.4%;
-    height: auto;
+    width: 9.2%;
+    height: 3.4%;
     border: 1.5px solid #d4af37;
     border-radius: 50px;
     background-color: #140e06;
@@ -1289,18 +1294,20 @@ function closeZoom() { zPanX = 0; zPanY = 0; zDragging = false; document.getElem
     overflow: hidden;
     display: block;
     cursor: pointer;
-    z-index: 9999;
+    pointer-events: auto;
     transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     padding: 0;
   }
   .lunarea-qr-btn img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     display: block;
     pointer-events: none;
   }
   .lunarea-qr-btn:hover, .lunarea-qr-btn:active {
-    transform: translateX(-50%) scale(1.07);
+    transform: translateX(-50%) scale(1.08);
     box-shadow: 0 0 18px rgba(255, 215, 0, 0.95), inset 0 0 10px rgba(255, 215, 0, 0.7);
     border-color: #fff3a1;
     filter: brightness(1.2);
@@ -1316,6 +1323,10 @@ document.addEventListener("DOMContentLoaded", function() {
     wrap.className = "lunarea-qr-wrap";
     img.parentNode.insertBefore(wrap, img);
     wrap.appendChild(img);
+
+    const overlay = document.createElement("div");
+    overlay.className = "lunarea-qr-overlay";
+    wrap.appendChild(overlay);
 
     const btnDemos = document.createElement("a");
     btnDemos.id = "btn-qr-demos";
@@ -1337,17 +1348,15 @@ document.addEventListener("DOMContentLoaded", function() {
       btn.addEventListener("click", e => e.stopPropagation());
       btn.addEventListener("mousedown", e => e.stopPropagation());
       btn.addEventListener("touchstart", e => e.stopPropagation());
-      wrap.appendChild(btn);
+      overlay.appendChild(btn);
     });
 
-    const syncZoom = () => {
-      if (img.style.transform) {
-        wrap.style.transform = img.style.transform;
-        wrap.style.transformOrigin = img.style.transformOrigin || "center center";
-        img.style.transform = "none";
-      }
-    };
-    new MutationObserver(syncZoom).observe(img, { attributes: true, attributeFilter: ["style"] });
+    function syncOverlay() {
+      overlay.style.transform = img.style.transform || "none";
+      overlay.style.transformOrigin = img.style.transformOrigin || "center center";
+      requestAnimationFrame(syncOverlay);
+    }
+    requestAnimationFrame(syncOverlay);
   }
 });
 </script>
