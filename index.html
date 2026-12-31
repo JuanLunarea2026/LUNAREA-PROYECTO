@@ -1278,6 +1278,7 @@ function closeZoom() { zPanX = 0; zPanY = 0; zDragging = false; document.getElem
   .lunarea-qr-btn {
     position: absolute;
     top: 76.2%;
+    transform: translateX(-50%);
     width: 9.5%;
     height: 4.2%;
     border: 1.5px solid #d4af37;
@@ -1285,28 +1286,30 @@ function closeZoom() { zPanX = 0; zPanY = 0; zDragging = false; document.getElem
     background-color: #140e06;
     box-shadow: 0 0 8px rgba(212, 175, 55, 0.5), inset 0 0 5px rgba(212, 175, 55, 0.35);
     overflow: hidden;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
     z-index: 9999;
     transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    padding: 0;
+    padding: 1px 4px;
+    box-sizing: border-box;
   }
   .lunarea-qr-btn img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center;
+    object-fit: contain;
     display: block;
     pointer-events: none;
   }
   .lunarea-qr-btn:hover, .lunarea-qr-btn:active {
-    transform: scale(1.08);
+    transform: translateX(-50%) scale(1.08);
     box-shadow: 0 0 18px rgba(255, 215, 0, 0.95), inset 0 0 10px rgba(255, 215, 0, 0.7);
     border-color: #fff3a1;
     filter: brightness(1.2);
   }
-  #btn-qr-demos { left: 56.55%; }
-  #btn-qr-opera { left: 72.45%; }
+  #btn-qr-demos { left: 65.1%; }
+  #btn-qr-opera { left: 86.2%; }
 </style>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
@@ -1320,7 +1323,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const btnDemos = document.createElement("a");
     btnDemos.id = "btn-qr-demos";
     btnDemos.className = "lunarea-qr-btn";
-    btnDemos.href = "https://google.com1shkt2klPLLL1uw7eAZaSIkL-BfhQCy6P?usp=sharing";
+    btnDemos.href = "https://drive.google.com/drive/folders/1shkt2klPLLL1uw7eAZaSIkL-BfhQCY6P?usp=sharing";
     btnDemos.target = "_blank";
     btnDemos.rel = "noopener noreferrer";
     btnDemos.innerHTML = "<img src=\"PIANOPNG.png\" alt=\"Demos\">";
@@ -1328,7 +1331,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const btnOpera = document.createElement("a");
     btnOpera.id = "btn-qr-opera";
     btnOpera.className = "lunarea-qr-btn";
-    btnOpera.href = "https://youtube.comwatch?v=AaW5E0inOUk";
+    btnOpera.href = "https://www.youtube.com/watch?v=AaW5E0inPUk";
     btnOpera.target = "_blank";
     btnOpera.rel = "noopener noreferrer";
     btnOpera.innerHTML = "<img src=\"OPERAPNG.png\" alt=\"Producción Previa\">";
