@@ -1267,5 +1267,81 @@ function closeZoom() { zPanX = 0; zPanY = 0; zDragging = false; document.getElem
   }
 })();
 </script><script src="movil.js?v=48"></script>
+
+<style>
+  .lunarea-qr-wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .lunarea-qr-btn {
+    position: absolute;
+    top: 76.5%;
+    width: 15.5%;
+    height: 6.2%;
+    border: 1.5px solid #d4af37;
+    border-radius: 50px;
+    background-color: rgba(15, 15, 15, 0.75);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.45), inset 0 0 6px rgba(212, 175, 55, 0.3);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    padding: 0;
+  }
+  .lunarea-qr-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+  .lunarea-qr-btn:hover, .lunarea-qr-btn:active {
+    transform: scale(1.06);
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.95), inset 0 0 10px rgba(255, 215, 0, 0.6);
+    border-color: #fff3a1;
+    filter: brightness(1.25);
+  }
+  #btn-qr-demos { left: 57.6%; }
+  #btn-qr-opera { left: 77.5%; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const img = document.getElementById("contactModalImg");
+  if (img && !img.parentElement.classList.contains("lunarea-qr-wrap")) {
+    const wrap = document.createElement("div");
+    wrap.className = "lunarea-qr-wrap";
+    img.parentNode.insertBefore(wrap, img);
+    wrap.appendChild(img);
+
+    const btnDemos = document.createElement("a");
+    btnDemos.id = "btn-qr-demos";
+    btnDemos.className = "lunarea-qr-btn";
+    btnDemos.href = "https://drive.google.com/drive/folders/1shkt2klPLLL1uw7eAZaSIkL-BfhQCy6P?usp=sharing";
+    btnDemos.target = "_blank";
+    btnDemos.rel = "noopener noreferrer";
+    btnDemos.innerHTML = "<img src=\"PIANOPNG.png\" alt=\"Demos\">";
+
+    const btnOpera = document.createElement("a");
+    btnOpera.id = "btn-qr-opera";
+    btnOpera.className = "lunarea-qr-btn";
+    btnOpera.href = "https://www.youtube.com/watch?v=AaW5E0inOUk";
+    btnOpera.target = "_blank";
+    btnOpera.rel = "noopener noreferrer";
+    btnOpera.innerHTML = "<img src=\"OPERAPNG.png\" alt=\"Producción Previa\">";
+
+    [btnDemos, btnOpera].forEach(btn => {
+      btn.addEventListener("click", e => e.stopPropagation());
+      btn.addEventListener("mousedown", e => e.stopPropagation());
+      btn.addEventListener("touchstart", e => e.stopPropagation());
+      wrap.appendChild(btn);
+    });
+  }
+});
+</script>
 </body>
 </html>
