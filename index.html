@@ -1352,11 +1352,16 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
     function syncOverlay() {
-      overlay.style.transform = img.style.transform || "none";
+      overlay.style.transition = img.style.transition;
       overlay.style.transformOrigin = img.style.transformOrigin || "center center";
-      requestAnimationFrame(syncOverlay);
+      overlay.style.transform = img.style.transform || "none";
     }
-    requestAnimationFrame(syncOverlay);
+    new MutationObserver(syncOverlay).observe(img, { attributes: true, attributeFilter: ["style"] });
+    window.addEventListener("mousemove", syncOverlay, { passive: true });
+    window.addEventListener("touchmove", syncOverlay, { passive: true });
+    window.addEventListener("wheel", syncOverlay, { passive: true });
+    window.addEventListener("click", syncOverlay, { passive: true });
+    syncOverlay();
   }
 });
 </script>
